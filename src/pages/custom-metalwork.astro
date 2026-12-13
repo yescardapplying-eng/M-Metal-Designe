@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InnerHero from '../components/InnerHero.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Icons from '../components/Icons.astro';
 import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
+import customSketchesImg from '../assets/images/expertise/custom-metalwork-design-sketches-samples.webp';
 
 const waHref = buildWhatsAppUrl(whatsappMessages.custom, '/custom-metalwork/');
 
@@ -31,22 +33,33 @@ const proposedSteps = [
 
   <section class="section section--ivory">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <div class="section-head__text">
-          <span class="badge">Proposed Workflow</span>
-          <h2 class="h2-section" style="margin-top: 0.75rem;">How Reference-Based Discussions Work</h2>
-          <p class="section-head__desc">
-            No online upload forms are required. Share your photographs or sketches directly in
-            WhatsApp for a straightforward conversation.
+      <div class="custom-intro-grid" data-reveal>
+        <div class="prose">
+          <span class="badge">Reference-Based Consultation</span>
+          <h2 class="h2-section" style="margin-top: 0.75rem;">From Inspiration Sketch to Metalwork Discussion</h2>
+          <p>
+            No online upload forms are required. Share your inspiration photos, elevation sketches,
+            and preferred material tones directly in WhatsApp for a straightforward conversation.
           </p>
+          <div style="margin-top: 1.5rem;">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+              <Icons name="whatsapp" size={18} />
+              <span>Share Your Design on WhatsApp</span>
+            </a>
+          </div>
         </div>
-        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-          <Icons name="whatsapp" size={18} />
-          <span>Share Your Design on WhatsApp</span>
-        </a>
+        <div class="editorial-frame">
+          <Image
+            src={customSketchesImg}
+            alt="Architectural metal design sketches alongside brass, copper, and steel material samples"
+            widths={[480, 960]}
+            sizes="(max-width: 899px) 100vw, 46vw"
+            loading="eager"
+          />
+        </div>
       </div>
 
-      <div class="grid grid--4" data-reveal>
+      <div class="grid grid--4" data-reveal style="margin-top: 3rem;">
         {proposedSteps.map((s) => (
           <div class="step-card">
             <span class="step-card__num">{s.step}</span>
@@ -62,6 +75,27 @@ const proposedSteps = [
 </BaseLayout>
 
 <style>
+  .custom-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: center;
+  }
+  @media (max-width: 899px) {
+    .custom-intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .editorial-frame {
+    border: 1px solid var(--color-border);
+    padding: 0.65rem;
+    background: var(--color-white);
+  }
+  .editorial-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
   .step-card {
     padding: 1.5rem;
     background: var(--color-white);

@@ -7,7 +7,8 @@ import Icons from '../components/Icons.astro';
 import { whatsappMessages } from '../data/site';
 import { collections } from '../data/collections';
 import { materials } from '../data/materials';
-import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
+import aboutImg from '../assets/images/expertise/about-brand-metal-decor-composition.webp';
+import craftsmanshipImg from '../assets/images/expertise/craftsmanship-metal-detailing.webp';
 ---
 
 <BaseLayout
@@ -43,9 +44,9 @@ import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
       </div>
       <div class="editorial-frame" data-reveal>
         <Image
-          src={decorImg}
-          alt="Decorative copper and brass home décor accents on a stone surface"
-          widths={[480, 800]}
+          src={aboutImg}
+          alt="Curated arrangement of decorative metal vessels, framed mirrors, and interior metalwork"
+          widths={[480, 960]}
           sizes="(max-width: 899px) 100vw, 45vw"
           loading="lazy"
         />
@@ -95,6 +96,33 @@ import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
             <p>{c.shortDescription}</p>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container about-split">
+      <div class="editorial-frame" data-reveal>
+        <Image
+          src={craftsmanshipImg}
+          alt="Illustration of a metalworker hand-finishing a decorative architectural metal panel"
+          widths={[480, 960]}
+          sizes="(max-width: 899px) 100vw, 45vw"
+          loading="lazy"
+        />
+        <p style="margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--color-text-secondary); text-align: right;">
+          Illustrative metal finishing concept
+        </p>
+      </div>
+      <div class="prose" data-reveal>
+        <span class="overline">Craftsmanship</span>
+        <h2 class="h2-section">Attention to Surface &amp; Proportion.</h2>
+        <hr class="brass-rule" />
+        <p>
+          Every decorative metal element is shaped by proportion, joinery precision, and surface
+          consistency. From brushed metallic textures to architectural framing, thoughtful detailing
+          helps metalwork integrate naturally into residential interiors.
+        </p>
       </div>
     </div>
   </section>

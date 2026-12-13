@@ -1,9 +1,11 @@
-import heroDesktopImg from '../assets/images/metal-home-decor-interior-hero.jpg';
-import brassImg from '../assets/images/brushed-brass-material-texture.jpg';
-import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
-import partitionWideImg from '../assets/images/metal-partition-wide-crop.jpg';
-import craftsmanshipImg from '../assets/images/metal-craftsmanship-detail.jpg';
-import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+import heroDesktopImg from '../assets/images/blogs/blog-decorative-metal-products-modern-interiors.webp';
+import brassImg from '../assets/images/blogs/blog-brass-vs-steel-vs-copper-vs-aluminium.webp';
+import mirrorsImg from '../assets/images/blogs/blog-how-to-choose-designer-metal-mirror.webp';
+import partitionWideImg from '../assets/images/blogs/blog-decorative-metal-partitions-interior-design.webp';
+// Flagged for owner review: blog-brass-copper-home-decor-care.webp advises "lemon and salt" / "metal polish"
+// which is unsafe for lacquered/plated finishes. Using safe copper/brass styling photo until owner updates graphic.
+import careFallbackImg from '../assets/images/inspiration/project-copper-brass-tabletop-styling.webp';
+import shelvingImg from '../assets/images/blogs/blog-custom-metalwork-buying-guide.webp';
 
 export interface BlogSection {
   id: string;
@@ -22,6 +24,7 @@ export interface BlogArticle {
   author: string;
   coverImage: ImageMetadata;
   coverAlt: string;
+  hasInfographicText?: boolean;
   takeaways: string[];
   sections: BlogSection[];
   relatedLinks: { label: string; href: string }[];
@@ -98,7 +101,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: '7 min read',
     author: 'M Metal Design Editorial',
     coverImage: brassImg,
-    coverAlt: 'Close-up of a satin-brushed brass metal surface.',
+    coverAlt: 'Visual comparison of brass, steel, copper, and aluminium decorative objects and key properties.',
+    hasInfographicText: true,
     takeaways: [
       'Steel excels in clean structural framing, shelving, and open partition grids.',
       'Brass brings warm golden-champagne undertones ideal for mirror frames and inlays.',
@@ -150,7 +154,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: '6 min read',
     author: 'M Metal Design Editorial',
     coverImage: mirrorsImg,
-    coverAlt: 'Arched brass-toned metal mirror frame on a textured sand wall.',
+    coverAlt: 'Round ribbed brass-tone designer mirror over a marble console with mirror selection tips.',
+    hasInfographicText: true,
     takeaways: [
       'Aim for a mirror width roughly two-thirds to three-quarters the width of the console below it.',
       'Arched frames soften boxy rooms; crisp rectangular frames reinforce architectural symmetry.',
@@ -241,8 +246,8 @@ export const blogArticles: BlogArticle[] = [
     publishedDate: '2026-12-09',
     readTime: '5 min read',
     author: 'M Metal Design Editorial',
-    coverImage: craftsmanshipImg,
-    coverAlt: 'Copper-toned vessel and brushed brass tray on dark stone.',
+    coverImage: careFallbackImg,
+    coverAlt: 'Decorative copper and brass-tone tabletop vessels styled on a natural stone surface.',
     takeaways: [
       'Identify whether your metal piece is lacquered, plated, or unlacquered before cleaning.',
       'Use only a soft dry or lightly damp microfibre cloth on coated and lacquered finishes.',
@@ -292,7 +297,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: '6 min read',
     author: 'M Metal Design Editorial',
     coverImage: shelvingImg,
-    coverAlt: 'Minimalist blackened steel and brass open shelving unit.',
+    coverAlt: 'Contemporary living room with geometric metal partition, wall art, and custom metalwork buying tips.',
+    hasInfographicText: true,
     takeaways: [
       'Prepare reference photos, rough elevation sketches, and exact width/height/depth dimensions.',
       'Clarify preferred base material, finish tone, and interior placement early.',

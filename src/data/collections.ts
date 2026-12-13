@@ -1,9 +1,27 @@
-import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
-import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
-import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
-import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
-import wallDecorImg from '../assets/images/metal-wall-decor-detail.jpg';
-import consoleFurnitureImg from '../assets/images/metal-console-furniture.jpg';
+import mirrorsImg from '../assets/images/collections/collection-designer-mirrors-frames.webp';
+import decorImg from '../assets/images/collections/collection-decorative-metal-items.webp';
+import wallDecorImg from '../assets/images/collections/collection-metal-wall-decor.webp';
+import furnitureImg from '../assets/images/collections/collection-metal-furniture.webp';
+import partitionsImg from '../assets/images/collections/collection-metal-partitions.webp';
+import interiorMetalImg from '../assets/images/collections/collection-interior-metal-products.webp';
+
+import mirrorMainImg from '../assets/images/products/product-arched-brass-tone-wall-mirror-main.webp';
+import mirrorDetailImg from '../assets/images/products/product-arched-brass-tone-wall-mirror-detail.webp';
+import mirrorLifestyleImg from '../assets/images/products/product-arched-brass-tone-wall-mirror-lifestyle.webp';
+
+import tabletopMainImg from '../assets/images/products/product-sculptural-tabletop-accent-set-main.webp';
+import tabletopDetailImg from '../assets/images/products/product-sculptural-tabletop-accent-set-detail.webp';
+import tabletopLifestyleImg from '../assets/images/products/product-sculptural-tabletop-accent-set-lifestyle.webp';
+
+import partitionMainImg from '../assets/images/products/product-vertical-geometric-metal-partition-main.webp';
+import partitionDetailImg from '../assets/images/products/product-vertical-geometric-metal-partition-detail.webp';
+import partitionLifestyleImg from '../assets/images/products/product-vertical-geometric-metal-partition-lifestyle.webp';
+
+export interface ProductGalleryImage {
+  image: ImageMetadata;
+  alt: string;
+  label: string;
+}
 
 export interface ProductItem {
   slug: string;
@@ -17,6 +35,7 @@ export interface ProductItem {
   careInstructions?: string;
   image: ImageMetadata;
   imageAlt: string;
+  gallery: ProductGalleryImage[];
   isDemonstration: boolean;
 }
 
@@ -49,7 +68,7 @@ export const collections: CollectionCategory[] = [
       'Powder rooms and vanity spaces',
     ],
     image: mirrorsImg,
-    imageAlt: 'Arched brass-toned metal mirror frame against a warm plaster wall.',
+    imageAlt: 'Decorative brass-tone framed mirrors displayed in a contemporary neutral interior.',
     status: 'demonstration',
   },
   {
@@ -68,7 +87,7 @@ export const collections: CollectionCategory[] = [
       'Hospitality reception desks',
     ],
     image: decorImg,
-    imageAlt: 'Copper-toned vessel and brushed brass tray on a dark stone surface.',
+    imageAlt: 'Decorative metal vessels, trays, and sculptural home accents arranged on a stone surface.',
     status: 'demonstration',
   },
   {
@@ -87,7 +106,7 @@ export const collections: CollectionCategory[] = [
       'Boutique office lobbies',
     ],
     image: wallDecorImg,
-    imageAlt: 'Architectural metal wall relief and illuminated brass detailing against a warm interior wall.',
+    imageAlt: 'Three-dimensional decorative metal wall art composition in warm metallic tones on an interior wall.',
     status: 'demonstration',
   },
   {
@@ -105,8 +124,8 @@ export const collections: CollectionCategory[] = [
       'Bedroom bedside frames',
       'Lounge and studio seating areas',
     ],
-    image: consoleFurnitureImg,
-    imageAlt: 'Minimalist travertine console table with warm metal mirror framing in natural daylight.',
+    image: furnitureImg,
+    imageAlt: 'Contemporary metal console and accent furniture with brushed brass-tone framing and stone top.',
     status: 'demonstration',
   },
   {
@@ -125,7 +144,7 @@ export const collections: CollectionCategory[] = [
       'Hospitality dining alcoves',
     ],
     image: partitionsImg,
-    imageAlt: 'Architectural metal partition screen dividing a contemporary living and dining space.',
+    imageAlt: 'Geometric metal partition screen dividing a modern living and dining interior.',
     status: 'demonstration',
   },
   {
@@ -143,8 +162,8 @@ export const collections: CollectionCategory[] = [
       'Display units for residences',
       'Retail and studio interiors',
     ],
-    image: shelvingImg,
-    imageAlt: 'Blackened steel and brushed brass open shelving unit in a modern interior.',
+    image: interiorMetalImg,
+    imageAlt: 'Interior architectural metal shelving, framing, and metallic accents in a modern home.',
     status: 'demonstration',
   },
 ];
@@ -164,24 +183,58 @@ export const sampleProducts: ProductItem[] = [
     material: 'Available to discuss in Steel, Brass, or Aluminium',
     intendedApplication: 'Entryways, living rooms, and dressing areas',
     careInstructions: 'Wipe frame gently with a soft, dry microfibre cloth.',
-    image: mirrorsImg,
-    imageAlt: 'Arched brass-toned metal mirror frame on a warm sand wall.',
+    image: mirrorMainImg,
+    imageAlt: 'Arched brass-tone metal wall mirror frame photographed straight-on against a neutral backdrop.',
+    gallery: [
+      {
+        image: mirrorMainImg,
+        alt: 'Arched brass-tone metal wall mirror frame photographed straight-on.',
+        label: 'Main View',
+      },
+      {
+        image: mirrorDetailImg,
+        alt: 'Close-up of the brushed brass-tone frame profile and corner detailing on the arched wall mirror.',
+        label: 'Frame Detail',
+      },
+      {
+        image: mirrorLifestyleImg,
+        alt: 'Arched brass-tone wall mirror styled above a console in a sunlit contemporary living space.',
+        label: 'Interior Lifestyle',
+      },
+    ],
     isDemonstration: true,
   },
   {
-    slug: 'sculptural-copper-brass-tabletop-set',
+    slug: 'sculptural-tabletop-accent-set',
     name: 'Sculptural Tabletop Accent Set',
     categorySlug: 'decorative-metal-items',
     categoryName: 'Decorative Metal Items',
     shortDescription:
-      'Conceptual pairing of a hammered copper-toned vessel and brushed brass-toned tray.',
+      'Conceptual pair of sculptural gold-tone tabletop ornaments on dark stone bases.',
     description:
-      'Designed as a refined focal point for stone consoles and coffee tables, combining warm metallic tones with clean geometric form.',
-    material: 'Copper & Brass-toned decorative metalwork',
+      'Designed as a refined focal point for marble consoles and coffee tables, combining sweeping metallic curves with grounded stone bases.',
+    material: 'Brass & Copper-toned decorative metalwork',
     intendedApplication: 'Coffee tables, consoles, and sideboards',
-    careInstructions: 'Keep dry and dust with a soft lint-free cloth.',
-    image: decorImg,
-    imageAlt: 'Copper-toned vessel and brushed brass tray on dark stone.',
+    careInstructions: 'Keep dry and dust gently with a soft lint-free cloth.',
+    image: tabletopMainImg,
+    imageAlt: 'Pair of sculptural gold-tone tabletop ornaments on dark marble-style bases.',
+    gallery: [
+      {
+        image: tabletopMainImg,
+        alt: 'Pair of sculptural gold-tone tabletop ornaments on dark marble-style bases.',
+        label: 'Main View',
+      },
+      {
+        image: tabletopDetailImg,
+        alt: 'Close-up of brushed metal texture, sculptural curves, and base detailing on the tabletop ornament.',
+        label: 'Surface Detail',
+      },
+      {
+        image: tabletopLifestyleImg,
+        alt: 'Gold-tone sculptural ornaments arranged on a coffee table in a neutral living room.',
+        label: 'Interior Lifestyle',
+      },
+    ],
     isDemonstration: true,
   },
   {
@@ -190,14 +243,31 @@ export const sampleProducts: ProductItem[] = [
     categorySlug: 'metal-partitions',
     categoryName: 'Metal Partitions',
     shortDescription:
-      'Conceptual floor-to-ceiling open metal screen for subtle spatial zoning.',
+      'Conceptual floor-to-ceiling open geometric metal screen for subtle spatial zoning.',
     description:
-      'Slender vertical bars and minimal geometric framing divide open-plan living and dining spaces while allowing natural light to pass through.',
+      'Slender vertical bars and geometric framing divide open-plan living and dining spaces while allowing natural light to pass through.',
     material: 'Discussable in Steel or Aluminium finishes',
     intendedApplication: 'Living-dining separation and foyer screening',
     careInstructions: 'Dust with a soft dry cloth; avoid abrasive cleaners.',
-    image: partitionsImg,
-    imageAlt: 'Floor-to-ceiling geometric metal partition screen in warm daylight.',
+    image: partitionMainImg,
+    imageAlt: 'Full-height vertical geometric metal partition screen in warm gold-tone finish.',
+    gallery: [
+      {
+        image: partitionMainImg,
+        alt: 'Full-height vertical geometric metal partition screen in warm gold-tone finish.',
+        label: 'Main View',
+      },
+      {
+        image: partitionDetailImg,
+        alt: 'Close-up of geometric metal bars, precision joints, and brushed surface detailing.',
+        label: 'Joinery Detail',
+      },
+      {
+        image: partitionLifestyleImg,
+        alt: 'Geometric metal partition separating contemporary living and dining spaces.',
+        label: 'Interior Lifestyle',
+      },
+    ],
     isDemonstration: true,
   },
 ];
@@ -208,13 +278,4 @@ export function getCollectionBySlug(slug: string): CollectionCategory | undefine
 
 export function getProductsByCategory(categorySlug: string): ProductItem[] {
   return sampleProducts.filter((p) => p.categorySlug === categorySlug);
-}
-
-export function getProductBySlugs(
-  categorySlug: string,
-  productSlug: string
-): ProductItem | undefined {
-  return sampleProducts.find(
-    (p) => p.categorySlug === categorySlug && p.slug === productSlug
-  );
 }

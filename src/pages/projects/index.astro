@@ -5,17 +5,21 @@ import InnerHero from '../../components/InnerHero.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { inspirationGallery } from '../../data/projects';
 import { whatsappMessages } from '../../data/site';
+
+const leadItem = inspirationGallery[0];
+const portraitItems = inspirationGallery.slice(1, 4);
+const detailItem = inspirationGallery[4];
 ---
 
 <BaseLayout
-  title="Metalwork Gallery & Projects | M Metal Design"
-  description="Discover metalwork imagery, decorative metal design inspiration and verified interior projects from M Metal Design."
+  title="Metalwork Gallery & Design Inspiration | M Metal Design"
+  description="Explore interior metal design concepts and decorative metalwork inspiration from M Metal Design in Ahmedabad."
   canonicalPath="/projects/"
   whatsappMessage={whatsappMessages.project('your design inspiration')}
 >
   <InnerHero
     overline="Visual Gallery"
-    title="Metalwork Projects & Design Inspiration"
+    title="Metalwork Design Inspiration"
     description="Conceptual interior metalwork compositions illustrating how decorative metal products and architectural framing integrate into modern spaces."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
   />
@@ -24,14 +28,34 @@ import { whatsappMessages } from '../../data/site';
     <div class="container">
       <div class="gallery-notice" data-reveal>
         <p>
-          <strong>Note on Gallery Content:</strong> The images below represent conceptual design
-          inspiration. Verified client project photographs will be added to this gallery once
-          supplied and approved.
+          <strong>Conceptual Inspiration Gallery:</strong> The visuals below illustrate interior
+          metal design concepts and are not presented as completed client installations. Verified
+          client project records will be published separately once supplied.
         </p>
       </div>
 
-      <div class="grid grid--3">
-        {inspirationGallery.map((item) => (
+      <!-- Lead 16:9 Wide Composition -->
+      <article class="card gallery-lead" data-reveal>
+        <div class="card__media card__media--16x9">
+          <Image
+            src={leadItem.image}
+            alt={leadItem.imageAlt}
+            widths={[640, 1280]}
+            sizes="100vw"
+            loading="eager"
+          />
+        </div>
+        <div class="card__body">
+          <span class="card__meta">{leadItem.category}</span>
+          <h2 class="card__title">{leadItem.title}</h2>
+          <p class="card__desc">{leadItem.summary}</p>
+          <p class="card__note">{leadItem.materialsNote}</p>
+        </div>
+      </article>
+
+      <!-- 3 Portrait 4:5 Compositions -->
+      <div class="grid grid--3" style="margin-top: 2rem;">
+        {portraitItems.map((item) => (
           <article class="card" data-reveal>
             <div class="card__media card__media--4x5">
               <Image
@@ -51,10 +75,29 @@ import { whatsappMessages } from '../../data/site';
           </article>
         ))}
       </div>
+
+      <!-- 4:3 Tabletop Styling Feature -->
+      <article class="card gallery-feature" data-reveal>
+        <div class="gallery-feature__media">
+          <Image
+            src={detailItem.image}
+            alt={detailItem.imageAlt}
+            widths={[480, 960]}
+            sizes="(max-width: 899px) 100vw, 55vw"
+            loading="lazy"
+          />
+        </div>
+        <div class="card__body">
+          <span class="card__meta">{detailItem.category}</span>
+          <h2 class="card__title">{detailItem.title}</h2>
+          <p class="card__desc">{detailItem.summary}</p>
+          <p class="card__note">{detailItem.materialsNote}</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <FinalCta whatsappMessage={whatsappMessages.project('the gallery')} />
+  <FinalCta whatsappMessage={whatsappMessages.project('the design inspiration gallery')} />
 </BaseLayout>
 
 <style>
@@ -73,5 +116,21 @@ import { whatsappMessages } from '../../data/site';
     font-size: 0.8rem;
     color: var(--color-copper);
     font-weight: 500;
+  }
+  .gallery-feature {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+  @media (max-width: 899px) {
+    .gallery-feature {
+      grid-template-columns: 1fr;
+    }
+  }
+  .gallery-feature__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 </style>

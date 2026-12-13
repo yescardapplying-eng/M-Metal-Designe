@@ -1,7 +1,7 @@
-import steelImg from '../assets/images/brushed-steel-material-texture.jpg';
-import brassImg from '../assets/images/brushed-brass-material-texture.jpg';
-import copperImg from '../assets/images/brushed-copper-material-texture.jpg';
-import aluminiumImg from '../assets/images/brushed-aluminium-material-texture.jpg';
+import steelImg from '../assets/images/materials/material-brushed-steel-texture.webp';
+import brassImg from '../assets/images/materials/material-brushed-brass-texture.webp';
+import copperImg from '../assets/images/materials/material-brushed-copper-texture.webp';
+import aluminiumImg from '../assets/images/materials/material-brushed-aluminium-texture.webp';
 
 export interface MaterialItem {
   slug: string;
@@ -26,7 +26,7 @@ export const materials: MaterialItem[] = [
       'Well suited for structural frames, minimalist shelving, geometric partitions, and contemporary furniture bases.',
     care: 'Wipe regularly with a soft, dry or slightly damp microfibre cloth. Avoid abrasive pads that can alter surface grain.',
     image: steelImg,
-    imageAlt: 'Close-up of a brushed steel surface with fine linear grain.',
+    imageAlt: 'Silver-grey brushed steel surface with fine horizontal metal grain.',
   },
   {
     slug: 'brass',
@@ -34,12 +34,12 @@ export const materials: MaterialItem[] = [
     summary:
       'Discover the warm visual character of brass and its association with elegant interior details.',
     appearance:
-      'Warm golden-champagne tones that bring subtle richness and understated warmth to neutral and dark interiors.',
+      'Warm gold brushed surface with subtle champagne sheen that brings understated richness to neutral and dark interiors.',
     applications:
       'Frequently chosen for designer mirror frames, decorative trays, accent inlays, and statement interior details.',
     care: 'Dust gently with a soft cloth. Care depends on whether the surface is lacquered, plated, or unfinished.',
     image: brassImg,
-    imageAlt: 'Close-up of a satin-brushed brass-toned metal surface.',
+    imageAlt: 'Warm gold brushed brass surface with fine satin texture.',
   },
   {
     slug: 'copper',
@@ -52,7 +52,7 @@ export const materials: MaterialItem[] = [
       'Ideal for decorative vessels, sculptural home accents, warm wall details, and focal interior pieces.',
     care: 'Keep dry and clean with a soft cloth. Avoid harsh chemical cleaners that may strip protective coatings.',
     image: copperImg,
-    imageAlt: 'Close-up of a brushed copper-toned metal surface.',
+    imageAlt: 'Copper-toned brushed metal surface with fine horizontal texture.',
   },
   {
     slug: 'aluminium',
@@ -65,6 +65,6 @@ export const materials: MaterialItem[] = [
       'Suitable for sleek interior trims, lightweight decorative panels, and modern framing profiles.',
     care: 'Clean with mild soap and water using a soft cloth, then dry thoroughly to prevent water spots.',
     image: aluminiumImg,
-    imageAlt: 'Close-up of a matte brushed aluminium surface.',
+    imageAlt: 'Light silver brushed aluminium-style surface with a fine satin grain.',
   },
 ];

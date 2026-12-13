@@ -13,14 +13,15 @@ import { inspirationGallery } from '../data/projects';
 import { blogArticles } from '../data/blogs';
 import { homepageFaqs } from '../data/faqs';
 
-import heroDesktopImg from '../assets/images/metal-home-decor-interior-hero.jpg';
-import heroMobileImg from '../assets/images/metal-home-decor-interior-mobile.jpg';
-import partitionWideImg from '../assets/images/metal-partition-wide-crop.jpg';
-import craftsmanshipImg from '../assets/images/metal-craftsmanship-detail.jpg';
-import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
-import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
-import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
-import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+import heroDesktopImg from '../assets/images/hero/metal-home-decor-hero-desktop.webp';
+import heroMobileImg from '../assets/images/hero/metal-home-decor-hero-mobile.webp';
+import aboutBrandImg from '../assets/images/expertise/about-brand-metal-decor-composition.webp';
+import archInteriorImg from '../assets/images/expertise/architectural-metalwork-luxury-interior.webp';
+import craftsmanshipImg from '../assets/images/expertise/craftsmanship-metal-detailing.webp';
+import mirrorsImg from '../assets/images/collections/collection-designer-mirrors-frames.webp';
+import decorImg from '../assets/images/collections/collection-decorative-metal-items.webp';
+import partitionsImg from '../assets/images/collections/collection-metal-partitions.webp';
+import interiorMetalImg from '../assets/images/collections/collection-interior-metal-products.webp';
 
 const optHeroDesktop = await getImage({ src: heroDesktopImg, widths: [960, 1440], format: 'webp' });
 const optHeroMobile = await getImage({ src: heroMobileImg, widths: [480, 800], format: 'webp' });
@@ -83,7 +84,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
             <source media="(min-width: 768px)" srcset={optHeroDesktop.srcSet.attribute} sizes="48vw" />
             <img
               src={optHeroDesktop.src}
-              alt="Contemporary warm ivory interior featuring an arched brushed-brass metal mirror frame above a minimalist stone console"
+              alt="Decorative metal mirror, console, and metal accessories in a contemporary luxury interior"
               width={heroDesktopImg.width}
               height={heroDesktopImg.height}
               loading="eager"
@@ -124,9 +125,9 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       <div class="split-grid__media" data-reveal>
         <div class="editorial-frame">
           <Image
-            src={decorImg}
-            alt="Decorative copper-toned vessel and brushed brass tray on dark stone"
-            widths={[480, 800]}
+            src={aboutBrandImg}
+            alt="Curated arrangement of decorative metal vessels, framed mirrors, and interior metalwork"
+            widths={[480, 960]}
             sizes="(max-width: 899px) 100vw, 46vw"
             loading="lazy"
           />
@@ -301,9 +302,9 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <section class="arch-feature">
     <div class="arch-feature__media">
       <Image
-        src={partitionWideImg}
-        alt="Architectural open geometric metal partition screen in warm daylight"
-        widths={[768, 1600]}
+        src={archInteriorImg}
+        alt="Geometric metal partition separating contemporary living and dining spaces"
+        widths={[768, 1672]}
         sizes="100vw"
         loading="lazy"
       />
@@ -439,11 +440,12 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         <div class="editorial-frame">
           <Image
             src={craftsmanshipImg}
-            alt="Close-up of hammered copper and brushed brass decorative metalwork details"
-            widths={[480, 900]}
+            alt="Illustration of a metalworker hand-finishing a decorative architectural metal panel"
+            widths={[480, 960]}
             sizes="(max-width: 899px) 100vw, 46vw"
             loading="lazy"
           />
+          <p class="frame-caption">Illustrative metal finishing concept</p>
         </div>
       </div>
       <div class="split-grid__body" data-reveal>
@@ -568,7 +570,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       </div>
 
       <div class="insta-grid" data-reveal>
-        {[mirrorsImg, decorImg, partitionsImg, shelvingImg].map((img, i) => (
+        {[mirrorsImg, decorImg, partitionsImg, interiorMetalImg].map((img, i) => (
           <a
             href={siteConfig.instagramUrl}
             target="_blank"
@@ -578,8 +580,8 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           >
             <Image
               src={img}
-              alt="Conceptual metal décor inspiration from M Metal Design"
-              widths={[320, 540]}
+              alt="Conceptual decorative metal design inspiration"
+              widths={[320, 560]}
               sizes="(max-width: 639px) 50vw, 25vw"
               loading="lazy"
             />
@@ -606,7 +608,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       <div class="grid grid--3" data-reveal>
         {latestBlogs.map((post) => (
           <a href={`/blogs/${post.slug}/`} class="card">
-            <div class="card__media card__media--16x9">
+            <div class={`card__media card__media--16x9 ${post.hasInfographicText ? 'card__media--contain' : ''}`}>
               <Image
                 src={post.coverImage}
                 alt={post.coverAlt}
@@ -825,6 +827,21 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+
+  .frame-caption {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    text-align: right;
+  }
+
+  .card__media--contain {
+    background-color: #231f1c;
+  }
+
+  .card__media--contain img {
+    object-fit: contain;
   }
 
   /* Architectural Feature */

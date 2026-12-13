@@ -5,8 +5,9 @@ import InnerHero from '../components/InnerHero.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Icons from '../components/Icons.astro';
 import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
-import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
-import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+import archInteriorImg from '../assets/images/expertise/architectural-metalwork-luxury-interior.webp';
+import partitionsImg from '../assets/images/inspiration/project-living-room-metal-partition.webp';
+import shelvingImg from '../assets/images/inspiration/project-architectural-metal-shelving.webp';
 
 const waHref = buildWhatsAppUrl(whatsappMessages.architectural, '/architectural-metalwork/');
 ---
@@ -24,7 +25,21 @@ const waHref = buildWhatsAppUrl(whatsappMessages.architectural, '/architectural-
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Architectural Metalwork' }]}
   />
 
-  <section class="section section--ivory">
+  <section class="section--compact section--ivory">
+    <div class="container">
+      <div class="arch-banner" data-reveal>
+        <Image
+          src={archInteriorImg}
+          alt="Geometric metal partition separating contemporary living and dining spaces"
+          widths={[640, 1440]}
+          sizes="100vw"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" style="padding-top: 0;">
     <div class="container arch-split">
       <div class="prose" data-reveal>
         <span class="overline">Spatial Detailing</span>
@@ -69,6 +84,16 @@ const waHref = buildWhatsAppUrl(whatsappMessages.architectural, '/architectural-
 </BaseLayout>
 
 <style>
+  .arch-banner {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    background: var(--color-white);
+  }
+  .arch-banner img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
   .arch-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -76,7 +101,17 @@ const waHref = buildWhatsAppUrl(whatsappMessages.architectural, '/architectural-
     align-items: start;
   }
   @media (max-width: 899px) {
-    .arch-split {
+    .arch-banner {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    background: var(--color-white);
+  }
+  .arch-banner img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .arch-split {
       grid-template-columns: 1fr;
     }
   }

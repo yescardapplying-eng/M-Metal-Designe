@@ -97,7 +97,7 @@ const blogSchema = {
         </aside>
 
         <div class="article-main">
-          <div class="article-cover">
+          <div class={`article-cover ${post.hasInfographicText ? 'article-cover--contain' : ''}`}>
             <Image
               src={post.coverImage}
               alt={post.coverAlt}
@@ -287,6 +287,12 @@ const blogSchema = {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+  .article-cover--contain {
+    background-color: #231f1c;
+  }
+  .article-cover--contain img {
+    object-fit: contain;
   }
   .article-prose h2 {
     font-size: clamp(1.45rem, 1.25rem + 0.8vw, 2rem);
