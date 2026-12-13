@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { overline, title, description, breadcrumbs } = Astro.props;
+const baseUrl = siteConfig.domainConfirmed && siteConfig.domain ? siteConfig.domain : Astro.url.origin;
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -22,7 +23,7 @@ const breadcrumbSchema = {
     '@type': 'ListItem',
     position: idx + 1,
     name: b.label,
-    ...(b.href ? { item: new URL(b.href, siteConfig.domain).toString() } : {}),
+    ...(b.href ? { item: new URL(b.href, baseUrl).toString() } : {}),
   })),
 };
 ---
@@ -78,7 +79,7 @@ const breadcrumbSchema = {
   }
 
   .inner-hero__title {
-    max-width: 18ch;
+    max-width: 20ch;
   }
 
   .inner-hero__desc {

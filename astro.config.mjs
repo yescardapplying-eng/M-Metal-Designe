@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://mmetaldesign.in';
+const confirmedSiteUrl = process.env.PUBLIC_SITE_URL?.trim();
 
 export default defineConfig({
-  site: siteUrl,
+  ...(confirmedSiteUrl ? { site: confirmedSiteUrl } : {}),
   output: 'static',
   trailingSlash: 'always',
   build: {

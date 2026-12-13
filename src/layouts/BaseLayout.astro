@@ -29,21 +29,29 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
-  ogImage = '/brand/m-metal-design-icon.png',
+  ogImage = '/brand/og-default.jpg',
   noindex = false,
   whatsappMessage = whatsappMessages.home,
   structuredData,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.domain).toString();
-const ogImageUrl = new URL(ogImage, siteConfig.domain).toString();
+const hasConfirmedDomain = siteConfig.domainConfirmed && siteConfig.domain.length > 0;
+const effectiveNoindex = noindex || !hasConfirmedDomain;
+const canonicalUrl = hasConfirmedDomain
+  ? new URL(canonicalPath, siteConfig.domain).toString()
+  : undefined;
+const ogImageUrl = hasConfirmedDomain
+  ? new URL(ogImage, siteConfig.domain).toString()
+  : ogImage;
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: siteConfig.brandName,
-  url: siteConfig.domain,
-  logo: new URL(siteConfig.branding.iconSquare, siteConfig.domain).toString(),
+  ...(hasConfirmedDomain ? { url: siteConfig.domain } : {}),
+  ...(hasConfirmedDomain
+    ? { logo: new URL(siteConfig.branding.iconSquare, siteConfig.domain).toString() }
+    : {}),
   telephone: siteConfig.phoneDisplay,
   sameAs: [siteConfig.instagramUrl],
   address: {
@@ -68,8 +76,8 @@ const schemas = structuredData
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {effectiveNoindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href={siteConfig.branding.favicon32} />
@@ -81,7 +89,7 @@ const schemas = structuredData
     <meta property="og:site_name" content={siteConfig.brandName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
 
     <!-- Twitter -->

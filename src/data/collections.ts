@@ -2,8 +2,8 @@ import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
 import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
 import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
 import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
-import heroMobileImg from '../assets/images/metal-home-decor-interior-mobile.jpg';
-import heroDesktopImg from '../assets/images/metal-home-decor-interior-hero.jpg';
+import wallDecorImg from '../assets/images/metal-wall-decor-detail.jpg';
+import consoleFurnitureImg from '../assets/images/metal-console-furniture.jpg';
 
 export interface ProductItem {
   slug: string;
@@ -86,8 +86,8 @@ export const collections: CollectionCategory[] = [
       'Staircase landings',
       'Boutique office lobbies',
     ],
-    image: heroMobileImg,
-    imageAlt: 'Warm interior wall featuring architectural metal mirror and console styling.',
+    image: wallDecorImg,
+    imageAlt: 'Architectural metal wall relief and illuminated brass detailing against a warm interior wall.',
     status: 'demonstration',
   },
   {
@@ -105,8 +105,8 @@ export const collections: CollectionCategory[] = [
       'Bedroom bedside frames',
       'Lounge and studio seating areas',
     ],
-    image: heroDesktopImg,
-    imageAlt: 'Minimalist console table beneath an arched metal mirror in a sunlit room.',
+    image: consoleFurnitureImg,
+    imageAlt: 'Minimalist travertine console table with warm metal mirror framing in natural daylight.',
     status: 'demonstration',
   },
   {

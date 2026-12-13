@@ -27,8 +27,8 @@ export const siteConfig = {
       'https://www.google.com/maps?q=Ahmedabad,Gujarat,India&output=embed',
     directionsUrl: '', // Pending verified Google Maps listing
   },
-  domain: process.env.PUBLIC_SITE_URL || 'https://mmetaldesign.in',
-  domainConfirmed: false,
+  domain: (process.env.PUBLIC_SITE_URL || '').trim().replace(/\/+$/, ''),
+  domainConfirmed: Boolean((process.env.PUBLIC_SITE_URL || '').trim()),
   analyticsId: '', // Optional GA4 Measurement ID when supplied
   businessHours: '', // Display only after confirmation
   email: '', // Do not invent an email address

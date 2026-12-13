@@ -31,11 +31,11 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
         rel="noopener noreferrer"
         class="btn btn--brass"
       >
-        <Icons name="whatsapp" />
+        <Icons name="whatsapp" size={18} />
         <span>WhatsApp Us</span>
       </a>
       <a href={siteConfig.phoneHref} class="btn btn--outline-light">
-        <Icons name="phone" />
+        <Icons name="phone" size={18} />
         <span>Call {siteConfig.phoneDisplay}</span>
       </a>
     </div>

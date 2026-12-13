@@ -14,7 +14,7 @@ const { items } = Astro.props;
     <details class="faq-item" open={idx === 0}>
       <summary class="faq-item__summary">
         <span class="faq-item__q">{item.question}</span>
-        <Icons name="chevron-down" class="faq-item__icon" />
+        <Icons name="chevron-down" size={20} class="faq-item__icon" />
       </summary>
       <div class="faq-item__body">
         <p>{item.answer}</p>

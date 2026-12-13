@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const relatedProducts = sampleProducts.filter((p) => p.slug !== product.slug);
 const waHref = buildWhatsAppUrl(
   whatsappMessages.product(product.name),
   `/collections/${product.categorySlug}/${product.slug}/`
@@ -40,29 +41,69 @@ const waHref = buildWhatsAppUrl(
     </div>
   </section>
 
-  <section class="section section--ivory">
+  <section class="section--compact section--ivory">
     <div class="container product-layout">
+      <!-- Mobile/Tablet Compact Header above Gallery -->
+      <div class="product-mobile-head">
+        {product.isDemonstration && (
+          <span class="badge" style="margin-bottom: 0.6rem;">
+            Demonstration Concept &mdash; Not Verified Inventory
+          </span>
+        )}
+        <p class="product-info__cat">{product.categoryName}</p>
+        <h1 class="h1-inner product-info__title">{product.name}</h1>
+      </div>
+
+      <!-- Gallery Column -->
       <div class="product-gallery">
-        <div class="product-gallery__main">
+        <div class="product-gallery__stage">
           <Image
             src={product.image}
             alt={product.imageAlt}
             widths={[600, 1000]}
             sizes="(max-width: 899px) 100vw, 48vw"
             loading="eager"
+            id="product-main-img"
           />
+          <button
+            type="button"
+            class="gallery-zoom-btn"
+            id="open-lightbox"
+            aria-label={`Inspect ${product.name} in full-screen lightbox`}
+          >
+            <Icons name="zoom" size={18} />
+            <span>Inspect Image</span>
+          </button>
         </div>
+        <p class="product-gallery__note">
+          Single conceptual view shown. Additional verified angles will appear here once supplied.
+        </p>
       </div>
 
+      <!-- Details Column -->
       <div class="product-info">
-        {product.isDemonstration && (
-          <span class="badge" style="margin-bottom: 0.85rem;">
-            Demonstration Sample — Not Verified Inventory
-          </span>
-        )}
-        <p class="product-info__cat">{product.categoryName}</p>
-        <h1 class="h1-inner product-info__title">{product.name}</h1>
-        <p class="lead" style="margin-top: 1rem;">{product.description}</p>
+        <div class="product-desktop-head">
+          {product.isDemonstration && (
+            <span class="badge" style="margin-bottom: 0.75rem;">
+              Demonstration Concept &mdash; Not Verified Inventory
+            </span>
+          )}
+          <p class="product-info__cat">{product.categoryName}</p>
+          <h1 class="h1-inner product-info__title">{product.name}</h1>
+        </div>
+
+        <p class="lead product-info__desc">{product.description}</p>
+
+        <div class="btn-group btn-group--mobile-full product-info__cta">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <Icons name="whatsapp" size={18} />
+            <span>Enquire on WhatsApp</span>
+          </a>
+          <a href={config.phoneHref} class="btn btn--outline">
+            <Icons name="phone" size={18} />
+            <span>Call {config.phoneDisplay}</span>
+          </a>
+        </div>
 
         <dl class="product-specs">
           {product.material && (
@@ -85,23 +126,58 @@ const waHref = buildWhatsAppUrl(
           )}
           <div>
             <dt>Pricing</dt>
-            <dd>Enquire for pricing</dd>
+            <dd>Enquire for pricing via WhatsApp or phone</dd>
           </div>
         </dl>
-
-        <div class="btn-group btn-group--mobile-full" style="margin-top: 2rem;">
-          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-            <Icons name="whatsapp" />
-            <span>Enquire on WhatsApp</span>
-          </a>
-          <a href={config.phoneHref} class="btn btn--outline">
-            <Icons name="phone" />
-            <span>Call {config.phoneDisplay}</span>
-          </a>
-        </div>
       </div>
     </div>
   </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="section section--muted">
+      <div class="container">
+        <h2 class="h2-section" style="margin-bottom: 1.75rem;">Related Demonstration Concepts</h2>
+        <div class="grid grid--2">
+          {relatedProducts.map((rel) => (
+            <a href={`/collections/${rel.categorySlug}/${rel.slug}/`} class="card">
+              <div class="card__media card__media--16x9">
+                <Image src={rel.image} alt={rel.imageAlt} widths={[480, 800]} loading="lazy" />
+              </div>
+              <div class="card__body">
+                <span class="card__meta">{rel.categoryName}</span>
+                <h3 class="card__title">{rel.name}</h3>
+                <p class="card__desc">{rel.shortDescription}</p>
+                <div class="card__footer">
+                  <span class="card__link">
+                    <span>View Template</span>
+                    <Icons name="arrow-right" size={16} />
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Accessible Lightbox Modal -->
+  <div class="lightbox" id="product-lightbox" role="dialog" aria-modal="true" aria-label={product.name} hidden>
+    <div class="lightbox__backdrop" data-lb-close></div>
+    <div class="lightbox__content">
+      <button type="button" class="lightbox__close" id="close-lightbox" aria-label="Close image lightbox">
+        <Icons name="close" size={22} />
+      </button>
+      <Image
+        src={product.image}
+        alt={product.imageAlt}
+        widths={[800, 1400]}
+        sizes="92vw"
+        loading="lazy"
+      />
+      <p class="lightbox__caption">{product.name} &mdash; {product.categoryName}</p>
+    </div>
+  </div>
 
   <FinalCta whatsappMessage={whatsappMessages.product(product.name)} />
 </BaseLayout>
@@ -124,24 +200,68 @@ const waHref = buildWhatsAppUrl(
   }
   .product-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(1.75rem, 1.25rem + 2.5vw, 4rem);
     align-items: start;
+  }
+  .product-mobile-head {
+    display: none;
   }
   @media (max-width: 899px) {
     .product-layout {
       grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .product-mobile-head {
+      display: block;
+    }
+    .product-desktop-head {
+      display: none;
     }
   }
-  .product-gallery__main {
+  .product-gallery__stage {
+    position: relative;
     border: 1px solid var(--color-border);
     background: var(--color-white);
     padding: 0.5rem;
+    overflow: hidden;
   }
-  .product-gallery__main img {
+  .product-gallery__stage img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    transition: transform 420ms var(--ease-editorial);
+  }
+  @media (max-width: 899px) {
+    .product-gallery__stage img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (hover: hover) {
+    .product-gallery__stage:hover img {
+      transform: scale(1.03);
+    }
+  }
+  .gallery-zoom-btn {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: rgba(28, 28, 28, 0.86);
+    color: var(--color-ivory);
+    border: 1px solid rgba(180, 154, 108, 0.45);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+  }
+  .product-gallery__note {
+    margin: 0.65rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
   }
   .product-info__cat {
     font-size: 0.78rem;
@@ -149,10 +269,16 @@ const waHref = buildWhatsAppUrl(
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-copper);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.45rem;
+  }
+  .product-info__desc {
+    margin: 0.75rem 0 1.5rem;
+  }
+  .product-info__cta {
+    margin-bottom: 1.75rem;
   }
   .product-specs {
-    margin: 2rem 0 0;
+    margin: 0;
     border-top: 1px solid var(--color-border);
   }
   .product-specs > div {
@@ -179,4 +305,86 @@ const waHref = buildWhatsAppUrl(
     margin: 0;
     color: var(--color-text-primary);
   }
+
+  /* Lightbox */
+  .lightbox[hidden] {
+    display: none;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-lightbox);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 19, 18, 0.88);
+  }
+  .lightbox__content {
+    position: relative;
+    z-index: 2;
+    max-width: min(92vw, 760px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .lightbox__content img {
+    max-height: 78vh;
+    width: auto;
+    object-fit: contain;
+    border: 1px solid var(--color-charcoal-border);
+  }
+  .lightbox__close {
+    position: absolute;
+    top: -0.75rem;
+    right: -0.75rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox__caption {
+    margin: 0;
+    color: var(--color-ivory);
+    font-size: 0.9rem;
+  }
 </style>
+
+<script>
+  const openBtn = document.getElementById('open-lightbox');
+  const closeBtn = document.getElementById('close-lightbox');
+  const lb = document.getElementById('product-lightbox');
+  const backdrop = lb?.querySelector('[data-lb-close]');
+
+  function openLightbox() {
+    if (!lb) return;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    openBtn?.focus();
+  }
+
+  openBtn?.addEventListener('click', openLightbox);
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

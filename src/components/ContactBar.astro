@@ -18,7 +18,7 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
     aria-label={`Call ${siteConfig.phoneDisplay}`}
     title={`Call ${siteConfig.phoneDisplay}`}
   >
-    <Icons name="phone" />
+    <Icons name="phone" size={22} />
     <span class="sr-only">Call Now</span>
   </a>
   <a
@@ -29,7 +29,7 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
     aria-label="Chat on WhatsApp"
     title="Chat on WhatsApp"
   >
-    <Icons name="whatsapp" />
+    <Icons name="whatsapp" size={22} />
     <span class="sr-only">WhatsApp</span>
   </a>
 </div>
@@ -37,7 +37,7 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
 <!-- Mobile Sticky Bottom Action Bar -->
 <div class="mobile-sticky-bar" aria-label="Mobile Contact Bar">
   <a href={siteConfig.phoneHref} class="mobile-bar-btn mobile-bar-btn--call">
-    <Icons name="phone" />
+    <Icons name="phone" size={20} />
     <span>Call Now</span>
   </a>
   <a
@@ -46,7 +46,7 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
     rel="noopener noreferrer"
     class="mobile-bar-btn mobile-bar-btn--whatsapp"
   >
-    <Icons name="whatsapp" />
+    <Icons name="whatsapp" size={20} />
     <span>WhatsApp</span>
   </a>
 </div>
@@ -76,12 +76,8 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(28, 28, 28, 0.18);
     transition: transform var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast);
-  }
-
-  .floating-btn svg {
-    width: 22px;
-    height: 22px;
   }
 
   .floating-btn:hover {
@@ -124,14 +120,12 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
     justify-content: center;
     gap: 0.55rem;
     min-height: 54px;
+    height: 56px;
+    padding: 0 0.75rem;
     font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-  }
-
-  .mobile-bar-btn svg {
-    width: 18px;
-    height: 18px;
+    white-space: nowrap;
   }
 
   .mobile-bar-btn--call {

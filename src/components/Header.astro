@@ -15,12 +15,12 @@ const isActive = (href: string) =>
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__left">
-        <Icons name="map-pin" class="topbar__icon" />
+        <Icons name="map-pin" size={14} class="topbar__icon" />
         <span>{siteConfig.location.display}</span>
       </div>
       <div class="topbar__right">
         <a href={siteConfig.phoneHref} class="topbar__link">
-          <Icons name="phone" class="topbar__icon" />
+          <Icons name="phone" size={14} class="topbar__icon" />
           <span>{siteConfig.phoneDisplay}</span>
         </a>
         <span class="topbar__sep" aria-hidden="true">|</span>
@@ -31,7 +31,7 @@ const isActive = (href: string) =>
           class="topbar__link"
           aria-label="Follow M Metal Design on Instagram"
         >
-          <Icons name="instagram" class="topbar__icon" />
+          <Icons name="instagram" size={14} class="topbar__icon" />
           <span>{siteConfig.instagramHandle}</span>
         </a>
       </div>
@@ -68,7 +68,7 @@ const isActive = (href: string) =>
               aria-haspopup="true"
             >
               <span>Collections</span>
-              <Icons name="chevron-down" class="nav-chevron" />
+              <Icons name="chevron-down" size={14} class="nav-chevron" />
             </button>
             <div class="dropdown-panel" role="menu">
               <a href="/collections/" class="dropdown-item dropdown-item--all" role="menuitem">
@@ -96,7 +96,7 @@ const isActive = (href: string) =>
               aria-haspopup="true"
             >
               <span>Our Expertise</span>
-              <Icons name="chevron-down" class="nav-chevron" />
+              <Icons name="chevron-down" size={14} class="nav-chevron" />
             </button>
             <div class="dropdown-panel" role="menu">
               <a href="/architectural-metalwork/" class="dropdown-item" role="menuitem">
@@ -129,7 +129,7 @@ const isActive = (href: string) =>
           rel="noopener noreferrer"
           class="btn btn--primary navbar__cta"
         >
-          <Icons name="whatsapp" />
+          <Icons name="whatsapp" size={18} />
           <span>Let's Talk</span>
         </a>
 
@@ -138,7 +138,7 @@ const isActive = (href: string) =>
           class="mobile-icon-btn"
           aria-label={`Call ${siteConfig.phoneDisplay}`}
         >
-          <Icons name="phone" />
+          <Icons name="phone" size={20} />
         </a>
 
         <button
@@ -149,7 +149,7 @@ const isActive = (href: string) =>
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <Icons name="menu" />
+          <Icons name="menu" size={20} />
         </button>
       </div>
     </div>
@@ -170,7 +170,7 @@ const isActive = (href: string) =>
         id="mobile-menu-close"
         aria-label="Close navigation menu"
       >
-        <Icons name="close" />
+        <Icons name="close" size={20} />
       </button>
     </div>
 
@@ -181,7 +181,7 @@ const isActive = (href: string) =>
       <details class="mobile-accordion">
         <summary class="mobile-nav-link mobile-accordion__trigger">
           <span>Collections</span>
-          <Icons name="chevron-down" />
+          <Icons name="chevron-down" size={18} />
         </summary>
         <div class="mobile-accordion__body">
           <a href="/collections/" class="mobile-sub-link">All Collections</a>
@@ -196,7 +196,7 @@ const isActive = (href: string) =>
       <details class="mobile-accordion">
         <summary class="mobile-nav-link mobile-accordion__trigger">
           <span>Our Expertise</span>
-          <Icons name="chevron-down" />
+          <Icons name="chevron-down" size={18} />
         </summary>
         <div class="mobile-accordion__body">
           <a href="/architectural-metalwork/" class="mobile-sub-link">Architectural Metalwork</a>
@@ -219,12 +219,12 @@ const isActive = (href: string) =>
         class="btn btn--whatsapp"
         style="width: 100%;"
       >
-        <Icons name="whatsapp" />
+        <Icons name="whatsapp" size={18} />
         <span>WhatsApp Us</span>
       </a>
       <div class="mobile-drawer__meta">
         <a href={siteConfig.phoneHref} class="mobile-meta-link">
-          <Icons name="phone" />
+          <Icons name="phone" size={16} />
           <span>{siteConfig.phoneDisplay}</span>
         </a>
         <a
@@ -233,7 +233,7 @@ const isActive = (href: string) =>
           rel="noopener noreferrer"
           class="mobile-meta-link"
         >
-          <Icons name="instagram" />
+          <Icons name="instagram" size={16} />
           <span>{siteConfig.instagramHandle}</span>
         </a>
       </div>
@@ -274,13 +274,15 @@ const isActive = (href: string) =>
   .topbar__right {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+    white-space: nowrap;
   }
 
   .topbar__link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    white-space: nowrap;
     transition: color var(--dur-fast) var(--ease-editorial);
   }
 
@@ -288,9 +290,7 @@ const isActive = (href: string) =>
     color: var(--color-brass);
   }
 
-  .topbar__icon {
-    width: 14px;
-    height: 14px;
+  :global(.topbar__icon) {
     color: var(--color-brass);
   }
 
@@ -298,7 +298,7 @@ const isActive = (href: string) =>
     opacity: 0.35;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1099px) {
     .topbar {
       display: none;
     }
@@ -315,12 +315,24 @@ const isActive = (href: string) =>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 76px;
+    gap: 1.25rem;
+    min-height: 68px;
+  }
+
+  @media (min-width: 1100px) {
+    .navbar__inner {
+      min-height: 76px;
+    }
+  }
+
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
   .navbar__logo img {
-    width: clamp(148px, 14vw, 215px);
+    width: clamp(178px, 18vw, 242px);
     height: auto;
     object-fit: contain;
   }
@@ -330,7 +342,7 @@ const isActive = (href: string) =>
     display: none;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1100px) {
     .desktop-nav {
       display: block;
     }
@@ -467,7 +479,7 @@ const isActive = (href: string) =>
     display: none;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1100px) {
     .navbar__cta {
       display: inline-flex;
       min-height: 42px;
@@ -495,7 +507,7 @@ const isActive = (href: string) =>
     height: 20px;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1100px) {
     .mobile-icon-btn,
     .mobile-menu-btn {
       display: none;

@@ -33,7 +33,7 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessages.home, Astro.url.pathname)
             class="footer-social-link"
             aria-label="Instagram"
           >
-            <Icons name="instagram" />
+            <Icons name="instagram" size={18} />
           </a>
           <a
             href={whatsappHref}
@@ -42,10 +42,10 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessages.home, Astro.url.pathname)
             class="footer-social-link"
             aria-label="WhatsApp"
           >
-            <Icons name="whatsapp" />
+            <Icons name="whatsapp" size={18} />
           </a>
           <a href={siteConfig.phoneHref} class="footer-social-link" aria-label="Call">
-            <Icons name="phone" />
+            <Icons name="phone" size={18} />
           </a>
         </div>
       </div>
@@ -80,21 +80,21 @@ const whatsappHref = buildWhatsAppUrl(whatsappMessages.home, Astro.url.pathname)
         <h3 class="footer-col__title">Contact</h3>
         <ul class="footer-contact">
           <li>
-            <Icons name="map-pin" />
+            <Icons name="map-pin" size={17} />
             <span>{siteConfig.location.display}</span>
           </li>
           <li>
-            <Icons name="phone" />
+            <Icons name="phone" size={17} />
             <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
           </li>
           <li>
-            <Icons name="instagram" />
+            <Icons name="instagram" size={17} />
             <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer">
               {siteConfig.instagramHandle}
             </a>
           </li>
           <li>
-            <Icons name="whatsapp" />
+            <Icons name="whatsapp" size={17} />
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               WhatsApp Enquiry
             </a>

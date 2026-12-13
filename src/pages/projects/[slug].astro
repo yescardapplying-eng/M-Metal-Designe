@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icons from '../../components/Icons.astro';
+import { verifiedProjects, type GalleryItem } from '../../data/projects';
+import { whatsappMessages, buildWhatsAppUrl } from '../../data/site';
+
+// Reusable Project Detail Template: builds pages only for verifiedProjects.
+// Currently verifiedProjects is [] so zero fictional project pages are emitted.
+export function getStaticPaths() {
+  return verifiedProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: GalleryItem;
+}
+
+const { project } = Astro.props;
+const waHref = buildWhatsAppUrl(
+  whatsappMessages.project(project.title),
+  `/projects/${project.slug}/`
+);
+---
+
+<BaseLayout
+  title={`${project.title} | Metalwork Project | M Metal Design`}
+  description={project.summary}
+  canonicalPath={`/projects/${project.slug}/`}
+  whatsappMessage={whatsappMessages.project(project.title)}
+>
+  <InnerHero
+    overline={project.category}
+    title={project.title}
+    description={project.summary}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Projects', href: '/projects/' },
+      { label: project.title },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="project-hero-img">
+        <Image src={project.image} alt={project.imageAlt} widths={[640, 1280]} loading="eager" />
+      </div>
+      <div class="prose" style="margin-top: 2rem;">
+        <h2>Project Details</h2>
+        <p>{project.summary}</p>
+        <p><strong>Materials &amp; Detailing:</strong> {project.materialsNote}</p>
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <Icons name="whatsapp" size={18} />
+            <span>Discuss a Similar Project</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.project(project.title)} />
+</BaseLayout>
+
+<style>
+  .project-hero-img {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    background: var(--color-white);
+  }
+  .project-hero-img img {
+    width: 100%;
+    max-height: 620px;
+    object-fit: cover;
+  }
+</style>

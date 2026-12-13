@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icons from '../components/Icons.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -7,7 +7,7 @@ import TestimonialsSection from '../components/TestimonialsSection.astro';
 import FinalCta from '../components/FinalCta.astro';
 
 import { siteConfig, buildWhatsAppUrl, whatsappMessages } from '../data/site';
-import { collections } from '../data/collections';
+import { collections, sampleProducts } from '../data/collections';
 import { materials } from '../data/materials';
 import { inspirationGallery } from '../data/projects';
 import { blogArticles } from '../data/blogs';
@@ -15,18 +15,25 @@ import { homepageFaqs } from '../data/faqs';
 
 import heroDesktopImg from '../assets/images/metal-home-decor-interior-hero.jpg';
 import heroMobileImg from '../assets/images/metal-home-decor-interior-mobile.jpg';
-import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
-import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+import partitionWideImg from '../assets/images/metal-partition-wide-crop.jpg';
+import craftsmanshipImg from '../assets/images/metal-craftsmanship-detail.jpg';
 import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
 import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
+import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
+import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+
+const optHeroDesktop = await getImage({ src: heroDesktopImg, widths: [960, 1440], format: 'webp' });
+const optHeroMobile = await getImage({ src: heroMobileImg, widths: [480, 800], format: 'webp' });
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: siteConfig.brandName,
-  url: siteConfig.domain,
+  ...(siteConfig.domainConfirmed && siteConfig.domain ? { url: siteConfig.domain } : {}),
 };
 
+const featuredCollections = collections.slice(0, 2);
+const secondaryCollections = collections.slice(2);
 const latestBlogs = blogArticles.slice(0, 3);
 const homeWaHref = buildWhatsAppUrl(whatsappMessages.home, '/');
 const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
@@ -39,58 +46,52 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   whatsappMessage={whatsappMessages.home}
   structuredData={websiteSchema}
 >
-  <!-- SECTION 02: PREMIUM HERO -->
-  <section class="hero">
-    <div class="hero__media">
-      <Image
-        src={heroDesktopImg}
-        alt="Contemporary warm ivory living space featuring an arched brushed-brass metal mirror frame and minimalist console"
-        class="hero__img hero__img--desktop"
-        widths={[960, 1440, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <Image
-        src={heroMobileImg}
-        alt="Warm ivory entryway with an arched brushed-brass metal mirror and copper decorative bowl"
-        class="hero__img hero__img--mobile"
-        widths={[480, 800]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="hero__scrim" aria-hidden="true"></div>
-    </div>
-
-    <div class="container hero__content">
-      <div class="hero__box">
-        <span class="overline">Ahmedabad, Gujarat &bull; Interior Metalwork</span>
-        <p class="hero__brand-display" aria-hidden="true">
-          Metal. Reimagined.<br />Spaces. Transformed.
-        </p>
-        <h1 class="h1-hero hero__title">
-          Metal Home Décor &amp; Architectural Metalwork in Ahmedabad
+  <!-- SECTION 02: EDITORIAL SPLIT HERO -->
+  <section class="hero-split">
+    <div class="container hero-split__grid">
+      <div class="hero-split__content">
+        <span class="overline">METAL MANUFACTURING &middot; AHMEDABAD</span>
+        <h1 class="h1-hero hero-split__title">
+          Metal Home Décor &amp; Architectural Metalwork
         </h1>
-        <p class="hero__desc">
-          Discover decorative metal creations and interior metal design solutions from M Metal
-          Design in Ahmedabad, Gujarat. Explore the possibilities of steel, brass, copper and
-          aluminium through thoughtfully designed products for distinctive interior spaces.
+        <p class="hero-split__tagline">Metal. Reimagined. Spaces. Transformed.</p>
+        <p class="hero-split__desc">
+          Discover decorative metal creations and interior metal design solutions in steel, brass,
+          copper and aluminium from our Ahmedabad workshop.
         </p>
-        <div class="btn-group btn-group--mobile-full">
-          <a href="/collections/" class="btn btn--brass">
+        <div class="btn-group btn-group--mobile-full hero-split__actions">
+          <a href="/collections/" class="btn btn--primary">
             <span>Explore Collections</span>
-            <Icons name="arrow-right" />
+            <Icons name="arrow-right" size={18} />
           </a>
           <a
             href={homeWaHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--outline-light"
+            class="btn btn--outline"
           >
-            <Icons name="whatsapp" />
+            <Icons name="whatsapp" size={18} />
             <span>Discuss Your Project</span>
           </a>
+        </div>
+      </div>
+
+      <div class="hero-split__media">
+        <div class="hero-frame">
+          <picture>
+            <source media="(max-width: 767px)" srcset={optHeroMobile.srcSet.attribute} sizes="100vw" />
+            <source media="(min-width: 768px)" srcset={optHeroDesktop.srcSet.attribute} sizes="48vw" />
+            <img
+              src={optHeroDesktop.src}
+              alt="Contemporary warm ivory interior featuring an arched brushed-brass metal mirror frame above a minimalist stone console"
+              width={heroDesktopImg.width}
+              height={heroDesktopImg.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <span class="hero-frame__caption">Conceptual Interior Inspiration</span>
         </div>
       </div>
     </div>
@@ -99,16 +100,20 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <!-- SECTION 03: MATERIAL EXPERTISE STRIP -->
   <section class="section--compact section--charcoal materials-strip">
     <div class="container">
-      <div class="materials-strip__head">
+      <div class="materials-strip__row">
         <h2 class="materials-strip__title">Four Materials. Endless Design Possibilities.</h2>
-      </div>
-      <div class="materials-strip__grid">
-        {materials.map((mat) => (
-          <a href={`/materials-finishes/#${mat.slug}`} class="material-pill">
-            <Icons name={mat.slug as 'steel' | 'brass' | 'copper' | 'aluminium'} class="material-pill__icon" />
-            <span>{mat.name}</span>
-          </a>
-        ))}
+        <div class="materials-strip__grid">
+          {materials.map((mat) => (
+            <a href={`/materials-finishes/#${mat.slug}`} class="material-pill">
+              <Icons
+                name={mat.slug as 'steel' | 'brass' | 'copper' | 'aluminium'}
+                size={24}
+                class="material-pill__icon"
+              />
+              <span>{mat.name}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -122,7 +127,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
             src={decorImg}
             alt="Decorative copper-toned vessel and brushed brass tray on dark stone"
             widths={[480, 800]}
-            sizes="(max-width: 900px) 100vw, 46vw"
+            sizes="(max-width: 899px) 100vw, 46vw"
             loading="lazy"
           />
         </div>
@@ -145,14 +150,14 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         <div class="btn-group" style="margin-top: 1.75rem;">
           <a href="/about/" class="btn btn--primary">
             <span>Discover Our Story</span>
-            <Icons name="arrow-right" />
+            <Icons name="arrow-right" size={18} />
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 05: PRODUCT COLLECTIONS -->
+  <!-- SECTION 05: PRODUCT COLLECTIONS (Asymmetrical Editorial Layout) -->
   <section class="section section--muted">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -160,25 +165,26 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           <span class="overline">Curated Categories</span>
           <h2 class="h2-section">Discover Our Metal Collections</h2>
           <p class="section-head__desc">
-            Explore decorative metal designs and interior product possibilities that bring
-            character, texture and refined material details into thoughtfully designed spaces.
+            Explore proposed decorative metal categories designed to bring character, texture and
+            refined material details into modern interior spaces.
           </p>
         </div>
         <a href="/collections/" class="btn btn--outline">
           <span>View All Collections</span>
-          <Icons name="arrow-right" />
+          <Icons name="arrow-right" size={18} />
         </a>
       </div>
 
-      <div class="grid grid--3">
-        {collections.map((col) => (
-          <a href={`/collections/${col.slug}/`} class="card" data-reveal>
+      <!-- Featured 2 Flagship Categories -->
+      <div class="grid grid--2 collections-featured" data-reveal>
+        {featuredCollections.map((col) => (
+          <a href={`/collections/${col.slug}/`} class="card card--featured">
             <div class="card__media card__media--4x5">
               <Image
                 src={col.image}
                 alt={col.imageAlt}
-                widths={[400, 720]}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                widths={[480, 800]}
+                sizes="(max-width: 639px) 100vw, 48vw"
                 loading="lazy"
               />
             </div>
@@ -189,7 +195,35 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
               <div class="card__footer">
                 <span class="card__link">
                   <span>Explore Category</span>
-                  <Icons name="arrow-right" />
+                  <Icons name="arrow-right" size={16} />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Secondary 4 Categories -->
+      <div class="grid grid--4 collections-secondary" data-reveal>
+        {secondaryCollections.map((col) => (
+          <a href={`/collections/${col.slug}/`} class="card">
+            <div class="card__media card__media--3x4">
+              <Image
+                src={col.image}
+                alt={col.imageAlt}
+                widths={[360, 640]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 24vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">Proposed</span>
+              <h3 class="card__title">{col.name}</h3>
+              <p class="card__desc">{col.shortDescription}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>Explore</span>
+                  <Icons name="arrow-right" size={16} />
                 </span>
               </div>
             </div>
@@ -199,16 +233,17 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     </div>
   </section>
 
-  <!-- SECTION 06: FEATURED PRODUCTS (Clean Empty-State Until Verified Inventory) -->
+  <!-- SECTION 06: CATALOGUE DISCOVERY & SAMPLE PIECES -->
   <section class="section section--white">
     <div class="container">
       <div class="section-head" data-reveal>
         <div class="section-head__text">
-          <span class="overline">Catalogue Showcase</span>
+          <span class="overline">Catalogue Discovery</span>
           <h2 class="h2-section">Designed to Make a Statement</h2>
           <p class="section-head__desc">
-            Our verified product catalogue is currently being curated for online showcase. Connect
-            with us directly on WhatsApp to request available designs, dimensions, and pricing.
+            Our verified product catalogue is curated upon direct enquiry. Explore the
+            demonstration concepts below or connect on WhatsApp to request current availability
+            and pricing.
           </p>
         </div>
         <a
@@ -217,9 +252,47 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           rel="noopener noreferrer"
           class="btn btn--whatsapp"
         >
-          <Icons name="whatsapp" />
-          <span>Request Catalogue on WhatsApp</span>
+          <Icons name="whatsapp" size={18} />
+          <span>Request Catalogue</span>
         </a>
+      </div>
+
+      <div class="grid grid--3" data-reveal>
+        {sampleProducts.map((prod) => (
+          <div class="card">
+            <a href={`/collections/${prod.categorySlug}/${prod.slug}/`} class="card__media card__media--4x5">
+              <Image
+                src={prod.image}
+                alt={prod.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </a>
+            <div class="card__body">
+              <span class="card__meta">Demonstration Concept</span>
+              <h3 class="card__title">
+                <a href={`/collections/${prod.categorySlug}/${prod.slug}/`}>{prod.name}</a>
+              </h3>
+              <p class="card__desc">{prod.shortDescription}</p>
+              <div class="card__footer">
+                <a href={`/collections/${prod.categorySlug}/${prod.slug}/`} class="card__link">
+                  <span>View Template</span>
+                  <Icons name="arrow-right" size={16} />
+                </a>
+                <a
+                  href={buildWhatsAppUrl(whatsappMessages.product(prod.name), '/')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wa-inline-link"
+                >
+                  <Icons name="whatsapp" size={15} />
+                  <span>Enquire</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -228,9 +301,9 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <section class="arch-feature">
     <div class="arch-feature__media">
       <Image
-        src={partitionsImg}
+        src={partitionWideImg}
         alt="Architectural open geometric metal partition screen in warm daylight"
-        widths={[768, 1440]}
+        widths={[768, 1600]}
         sizes="100vw"
         loading="lazy"
       />
@@ -242,27 +315,26 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         <h2 class="h2-section">Metalwork Beyond Decoration.</h2>
         <p>
           Metal plays an important role in defining the visual character of interior spaces. From
-          decorative details to architectural elements, thoughtful metalwork can introduce texture,
+          decorative details to architectural elements, thoughtful metalwork introduces texture,
           structure and a distinctive design language.
         </p>
         <a href="/architectural-metalwork/" class="btn btn--brass">
           <span>Explore Architectural Metalwork</span>
-          <Icons name="arrow-right" />
+          <Icons name="arrow-right" size={18} />
         </a>
       </div>
     </div>
   </section>
 
   <!-- SECTION 08: CUSTOM METAL DESIGN (Conditional Demonstration) -->
-  <section class="section section--sand">
+  <section class="section--compact section--sand">
     <div class="container custom-banner" data-reveal>
       <div class="custom-banner__text">
         <span class="badge">Enquiry-Based Discussion</span>
         <h2 class="h2-section" style="margin-top: 0.75rem;">Your Vision. Expressed in Metal.</h2>
-        <p class="lead" style="margin-top: 0.85rem;">
+        <p class="lead" style="margin-top: 0.75rem;">
           Have a metal design reference or an idea for your interior? Share your inspiration,
-          preferred dimensions and material requirements directly through WhatsApp to discuss
-          available design and manufacturing possibilities.
+          preferred dimensions and material requirements directly through WhatsApp.
         </p>
       </div>
       <div class="custom-banner__cta">
@@ -272,7 +344,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           rel="noopener noreferrer"
           class="btn btn--primary"
         >
-          <Icons name="whatsapp" />
+          <Icons name="whatsapp" size={18} />
           <span>Share Your Design on WhatsApp</span>
         </a>
       </div>
@@ -289,13 +361,13 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </div>
         <a href="/materials-finishes/" class="btn btn--outline">
           <span>Explore Materials &amp; Finishes</span>
-          <Icons name="arrow-right" />
+          <Icons name="arrow-right" size={18} />
         </a>
       </div>
 
-      <div class="grid grid--4">
+      <div class="grid grid--4" data-reveal>
         {materials.map((mat) => (
-          <a href={`/materials-finishes/#${mat.slug}`} class="card" data-reveal>
+          <a href={`/materials-finishes/#${mat.slug}`} class="card">
             <div class="card__media card__media--1x1">
               <Image
                 src={mat.image}
@@ -311,7 +383,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
               <div class="card__footer">
                 <span class="card__link">
                   <span>View Material</span>
-                  <Icons name="arrow-right" />
+                  <Icons name="arrow-right" size={16} />
                 </span>
               </div>
             </div>
@@ -366,10 +438,10 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       <div class="split-grid__media" data-reveal>
         <div class="editorial-frame">
           <Image
-            src={shelvingImg}
-            alt="Minimalist blackened steel and brushed brass open shelving unit in a modern residence"
-            widths={[480, 800]}
-            sizes="(max-width: 900px) 100vw, 46vw"
+            src={craftsmanshipImg}
+            alt="Close-up of hammered copper and brushed brass decorative metalwork details"
+            widths={[480, 900]}
+            sizes="(max-width: 899px) 100vw, 46vw"
             loading="lazy"
           />
         </div>
@@ -432,7 +504,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     </div>
   </section>
 
-  <!-- SECTION 13: PROJECTS AND GALLERY -->
+  <!-- SECTION 13: PROJECTS AND GALLERY (Mosaic Editorial Grid) -->
   <section class="section section--white">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -446,19 +518,19 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </div>
         <a href="/projects/" class="btn btn--outline">
           <span>Explore Our Gallery</span>
-          <Icons name="arrow-right" />
+          <Icons name="arrow-right" size={18} />
         </a>
       </div>
 
-      <div class="grid grid--3">
-        {inspirationGallery.slice(0, 3).map((item) => (
-          <div class="card" data-reveal>
-            <div class="card__media card__media--4x5">
+      <div class="mosaic-grid" data-reveal>
+        {inspirationGallery.slice(0, 3).map((item, idx) => (
+          <a href="/projects/" class={`card ${idx === 0 ? 'mosaic-grid__lead' : ''}`}>
+            <div class={`card__media ${idx === 0 ? 'card__media--16x9' : 'card__media--4x5'}`}>
               <Image
                 src={item.image}
                 alt={item.imageAlt}
-                widths={[400, 720]}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                widths={[480, 960]}
+                sizes={idx === 0 ? '(max-width: 899px) 100vw, 60vw' : '(max-width: 899px) 100vw, 30vw'}
                 loading="lazy"
               />
             </div>
@@ -467,13 +539,13 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
               <h3 class="card__title">{item.title}</h3>
               <p class="card__desc">{item.summary}</p>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- SECTION 14: TESTIMONIALS (Hidden until verified reviews are supplied) -->
+  <!-- SECTION 14: TESTIMONIALS -->
   <TestimonialsSection />
 
   <!-- SECTION 15: INSTAGRAM SHOWCASE -->
@@ -481,7 +553,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     <div class="container">
       <div class="section-head" data-reveal>
         <div class="section-head__text">
-          <span class="overline">{siteConfig.instagramHandle}</span>
+          <span class="overline">Conceptual Inspiration &bull; {siteConfig.instagramHandle}</span>
           <h2 class="h2-section">Discover More Behind the Craft.</h2>
         </div>
         <a
@@ -490,7 +562,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           rel="noopener noreferrer"
           class="btn btn--outline"
         >
-          <Icons name="instagram" />
+          <Icons name="instagram" size={18} />
           <span>Follow Us on Instagram</span>
         </a>
       </div>
@@ -502,7 +574,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
             target="_blank"
             rel="noopener noreferrer"
             class="insta-tile"
-            aria-label={`View M Metal Design on Instagram (${i + 1})`}
+            aria-label={`Visit M Metal Design on Instagram (Inspiration ${i + 1})`}
           >
             <Image
               src={img}
@@ -527,13 +599,13 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </div>
         <a href="/blogs/" class="btn btn--outline">
           <span>Explore the Journal</span>
-          <Icons name="arrow-right" />
+          <Icons name="arrow-right" size={18} />
         </a>
       </div>
 
-      <div class="grid grid--3">
+      <div class="grid grid--3" data-reveal>
         {latestBlogs.map((post) => (
-          <a href={`/blogs/${post.slug}/`} class="card" data-reveal>
+          <a href={`/blogs/${post.slug}/`} class="card">
             <div class="card__media card__media--16x9">
               <Image
                 src={post.coverImage}
@@ -550,7 +622,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
               <div class="card__footer">
                 <span class="card__link">
                   <span>Read Article</span>
-                  <Icons name="arrow-right" />
+                  <Icons name="arrow-right" size={16} />
                 </span>
               </div>
             </div>
@@ -573,7 +645,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         <div style="margin-top: 1.5rem;">
           <a href="/faq/" class="btn btn--outline">
             <span>View All FAQs</span>
-            <Icons name="arrow-right" />
+            <Icons name="arrow-right" size={18} />
           </a>
         </div>
       </div>
@@ -588,98 +660,86 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
 </BaseLayout>
 
 <style>
-  /* Hero */
-  .hero {
+  /* Editorial Split Hero */
+  .hero-split {
+    background-color: var(--color-ivory);
+    padding-block: clamp(1.75rem, 3vw, 3.5rem) clamp(2.5rem, 4vw, 4.5rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-split__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 3.5vw, 4.5rem);
+    align-items: center;
+  }
+
+  @media (max-width: 959px) {
+    .hero-split__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .hero-split__title {
+    color: var(--color-charcoal);
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-split__tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+    font-style: italic;
+    color: var(--color-copper);
+    margin: 0 0 1rem;
+  }
+
+  .hero-split__desc {
+    font-size: var(--text-body-lg);
+    color: var(--color-text-secondary);
+    margin: 0 0 1.85rem;
+    max-width: 50ch;
+  }
+
+  .hero-frame {
     position: relative;
-    min-height: clamp(540px, 82vh, 840px);
-    display: flex;
-    align-items: flex-end;
-    padding-block: clamp(3rem, 5vw, 5.5rem);
-    background-color: var(--color-charcoal);
-    overflow: hidden;
+    padding: 0.65rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
   }
 
-  .hero__media {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero__img {
+  .hero-frame img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 
-  .hero__img--mobile {
-    display: none;
-  }
-
   @media (max-width: 767px) {
-    .hero {
-      min-height: 580px;
-      align-items: flex-end;
-    }
-    .hero__img--desktop {
-      display: none;
-    }
-    .hero__img--mobile {
-      display: block;
+    .hero-frame img {
+      aspect-ratio: 4 / 5;
     }
   }
 
-  .hero__scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(28, 28, 28, 0.86) 0%,
-      rgba(28, 28, 28, 0.52) 48%,
-      rgba(28, 28, 28, 0.22) 100%
-    );
-  }
-
-  .hero__content {
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero__box {
-    max-width: 740px;
-    color: var(--color-ivory);
-  }
-
-  .hero__box .overline {
-    color: var(--color-brass);
-  }
-
-  .hero__brand-display {
-    font-family: var(--font-display);
-    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
-    letter-spacing: 0.04em;
-    color: var(--color-brass);
-    margin: 0 0 0.6rem;
-  }
-
-  .hero__title {
-    color: var(--color-ivory);
-    margin-bottom: 1.15rem;
-  }
-
-  .hero__desc {
-    font-size: var(--text-body-lg);
-    color: rgba(245, 241, 232, 0.9);
-    margin: 0 0 1.85rem;
-    max-width: 58ch;
+  .hero-frame__caption {
+    display: block;
+    padding-top: 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    text-align: right;
   }
 
   /* Materials Strip */
-  .materials-strip__head {
-    margin-bottom: 1.5rem;
+  .materials-strip__row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .materials-strip__title {
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+    font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.95rem);
     color: var(--color-ivory);
   }
 
@@ -699,7 +759,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    padding: 1rem 1.25rem;
+    padding: 0.95rem 1.15rem;
     border: 1px solid var(--color-charcoal-border);
     border-radius: var(--radius-xs);
     color: var(--color-ivory);
@@ -713,11 +773,22 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     color: var(--color-brass);
   }
 
-  .material-pill__icon {
-    width: 24px;
-    height: 24px;
+  :global(.material-pill__icon) {
     color: var(--color-brass);
-    flex-shrink: 0;
+  }
+
+  /* Collections Layout */
+  .collections-featured {
+    margin-bottom: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  }
+
+  .wa-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-whatsapp-dark);
   }
 
   /* Split Grid */
@@ -759,7 +830,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   /* Architectural Feature */
   .arch-feature {
     position: relative;
-    min-height: 480px;
+    min-height: 460px;
     display: flex;
     align-items: center;
     padding-block: var(--section-space);
@@ -783,9 +854,9 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgba(28, 28, 28, 0.88) 0%,
-      rgba(28, 28, 28, 0.62) 55%,
-      rgba(28, 28, 28, 0.25) 100%
+      rgba(28, 28, 28, 0.9) 0%,
+      rgba(28, 28, 28, 0.66) 55%,
+      rgba(28, 28, 28, 0.3) 100%
     );
   }
 
@@ -819,7 +890,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   .custom-banner__text {
@@ -887,6 +958,32 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     margin: 0;
     font-size: 0.9375rem;
     color: var(--color-text-secondary);
+  }
+
+  /* Mosaic Grid for Gallery */
+  .mosaic-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+    align-items: stretch;
+  }
+
+  @media (max-width: 1023px) {
+    .mosaic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mosaic-grid__lead {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .mosaic-grid {
+      grid-template-columns: 1fr;
+    }
+    .mosaic-grid__lead {
+      grid-column: span 1;
+    }
   }
 
   /* Instagram Grid */

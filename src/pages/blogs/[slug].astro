@@ -16,6 +16,8 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const relatedPosts = blogArticles.filter((b) => b.slug !== post.slug).slice(0, 3);
 const waHref = buildWhatsAppUrl(whatsappMessages.home, `/blogs/${post.slug}/`);
+const baseOrigin =
+  siteConfig.domainConfirmed && siteConfig.domain ? siteConfig.domain : Astro.url.origin;
 
 const blogSchema = {
   '@context': 'https://schema.org',
@@ -31,7 +33,9 @@ const blogSchema = {
     '@type': 'Organization',
     name: siteConfig.brandName,
   },
-  mainEntityOfPage: new URL(`/blogs/${post.slug}/`, siteConfig.domain).toString(),
+  ...(siteConfig.domainConfirmed
+    ? { mainEntityOfPage: new URL(`/blogs/${post.slug}/`, baseOrigin).toString() }
+    : {}),
 };
 ---
 
@@ -56,58 +60,88 @@ const blogSchema = {
         <span class="overline">{post.category} &bull; {post.readTime}</span>
         <h1 class="h1-inner">{post.title}</h1>
         <p class="lead" style="margin-top: 1rem;">{post.excerpt}</p>
-        <p class="article-meta">
-          By {post.author} &bull; Published <time datetime={post.publishedDate}>{post.publishedDate}</time>
-        </p>
+        <div class="article-meta-row">
+          <p class="article-meta">
+            By {post.author} &bull; <time datetime={post.publishedDate}>{post.publishedDate}</time>
+          </p>
+          <button type="button" class="copy-link-btn" id="copy-article-link">
+            Share / Copy Link
+          </button>
+        </div>
       </div>
     </header>
 
     <section class="section section--ivory">
-      <div class="container article-body">
-        <div class="article-cover">
-          <Image
-            src={post.coverImage}
-            alt={post.coverAlt}
-            widths={[640, 1200]}
-            sizes="(max-width: 900px) 100vw, 820px"
-            loading="eager"
-          />
-        </div>
-
-        <div class="prose article-prose">
-          {post.sections.map((sec) => (
-            <section>
-              <h2>{sec.heading}</h2>
-              {sec.paragraphs.map((p) => (
-                <p>{p}</p>
+      <div class="container article-layout">
+        <aside class="article-toc" aria-label="Article Contents">
+          <div class="toc-box">
+            <h2 class="toc-box__title">In This Guide</h2>
+            <ol class="toc-box__list">
+              {post.sections.map((sec) => (
+                <li>
+                  <a href={`#${sec.id}`}>{sec.heading}</a>
+                </li>
               ))}
-              {sec.bullets && (
+            </ol>
+            {post.takeaways.length > 0 && (
+              <div class="toc-takeaways">
+                <h3>Key Takeaways</h3>
                 <ul>
-                  {sec.bullets.map((b) => (
-                    <li>{b}</li>
+                  {post.takeaways.map((t) => (
+                    <li>{t}</li>
                   ))}
                 </ul>
-              )}
-            </section>
-          ))}
-
-          {post.relatedLinks.length > 0 && (
-            <div class="article-related-links">
-              <h3>Explore Further</h3>
-              <div class="btn-group">
-                {post.relatedLinks.map((rl) => (
-                  <a href={rl.href} class="btn btn--outline">
-                    <span>{rl.label}</span>
-                    <Icons name="arrow-right" />
-                  </a>
-                ))}
-                <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-                  <Icons name="whatsapp" />
-                  <span>Ask on WhatsApp</span>
-                </a>
               </div>
-            </div>
-          )}
+            )}
+          </div>
+        </aside>
+
+        <div class="article-main">
+          <div class="article-cover">
+            <Image
+              src={post.coverImage}
+              alt={post.coverAlt}
+              widths={[640, 1200]}
+              sizes="(max-width: 900px) 100vw, 760px"
+              loading="eager"
+            />
+          </div>
+
+          <div class="prose article-prose">
+            {post.sections.map((sec) => (
+              <section id={sec.id}>
+                <h2>{sec.heading}</h2>
+                {sec.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            {post.relatedLinks.length > 0 && (
+              <div class="article-related-links">
+                <h3>Explore Further</h3>
+                <div class="btn-group">
+                  {post.relatedLinks.map((rl) => (
+                    <a href={rl.href} class="btn btn--outline">
+                      <span>{rl.label}</span>
+                      <Icons name="arrow-right" size={18} />
+                    </a>
+                  ))}
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+                    <Icons name="whatsapp" size={18} />
+                    <span>Ask on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -152,18 +186,101 @@ const blogSchema = {
     color: var(--color-brass);
   }
   .article-head {
-    max-width: 860px;
+    max-width: 920px;
+  }
+  .article-meta-row {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
   .article-meta {
-    margin: 1.25rem 0 0;
+    margin: 0;
     font-size: 0.85rem;
     color: var(--color-text-secondary);
   }
-  .article-body {
-    max-width: 860px;
+  .copy-link-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(2rem, 3vw, 4rem);
+    align-items: start;
+  }
+  @media (max-width: 959px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .article-toc {
+    position: sticky;
+    top: 100px;
+  }
+  @media (max-width: 959px) {
+    .article-toc {
+      position: static;
+    }
+  }
+  .toc-box {
+    padding: 1.35rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+  }
+  .toc-box__title {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-copper);
+    margin: 0 0 0.85rem;
+  }
+  .toc-box__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .toc-box__list a:hover {
+    color: var(--color-copper);
+  }
+  .toc-takeaways {
+    margin-top: 1.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .toc-takeaways h3 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-copper);
+    margin: 0 0 0.65rem;
+  }
+  .toc-takeaways ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
   }
   .article-cover {
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
     border: 1px solid var(--color-border);
   }
   .article-cover img {
@@ -173,7 +290,8 @@ const blogSchema = {
   }
   .article-prose h2 {
     font-size: clamp(1.45rem, 1.25rem + 0.8vw, 2rem);
-    margin: 2rem 0 0.75rem;
+    margin: 2.25rem 0 0.75rem;
+    scroll-margin-top: 100px;
   }
   .article-prose ul {
     padding-left: 1.25rem;
@@ -192,3 +310,18 @@ const blogSchema = {
     margin-bottom: 1rem;
   }
 </style>
+
+<script>
+  const copyBtn = document.getElementById('copy-article-link');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyBtn.textContent = 'Link Copied';
+      setTimeout(() => {
+        copyBtn.textContent = 'Share / Copy Link';
+      }, 2000);
+    } catch {
+      copyBtn.textContent = 'Copy from Address Bar';
+    }
+  });
+</script>

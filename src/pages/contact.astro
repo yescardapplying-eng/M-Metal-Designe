@@ -24,14 +24,14 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
     <div class="container">
       <div class="grid grid--4" data-reveal>
         <div class="contact-card">
-          <Icons name="phone" class="contact-card__icon" />
+          <Icons name="phone" size={26} class="contact-card__icon" />
           <h2>Call Us</h2>
           <p>Speak directly regarding products, materials, and enquiries.</p>
           <a href={siteConfig.phoneHref} class="contact-card__link">{siteConfig.phoneDisplay}</a>
         </div>
 
         <div class="contact-card">
-          <Icons name="whatsapp" class="contact-card__icon" />
+          <Icons name="whatsapp" size={26} class="contact-card__icon" />
           <h2>WhatsApp</h2>
           <p>Share product names, dimensions, or design references directly.</p>
           <a href={waHref} target="_blank" rel="noopener noreferrer" class="contact-card__link">
@@ -40,14 +40,14 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
         </div>
 
         <div class="contact-card">
-          <Icons name="map-pin" class="contact-card__icon" />
+          <Icons name="map-pin" size={26} class="contact-card__icon" />
           <h2>Location</h2>
           <p>{siteConfig.location.display}</p>
           <span class="contact-card__note">Exact street address confirmed upon enquiry.</span>
         </div>
 
         <div class="contact-card">
-          <Icons name="instagram" class="contact-card__icon" />
+          <Icons name="instagram" size={26} class="contact-card__icon" />
           <h2>Instagram</h2>
           <p>Explore updates and visual inspirations on our profile.</p>
           <a
@@ -88,11 +88,11 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
         <h2>Ready to Discuss Your Requirements?</h2>
         <div class="btn-group btn-group--mobile-full">
           <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-            <Icons name="whatsapp" />
+            <Icons name="whatsapp" size={18} />
             <span>WhatsApp Us</span>
           </a>
           <a href={siteConfig.phoneHref} class="btn btn--primary">
-            <Icons name="phone" />
+            <Icons name="phone" size={18} />
             <span>Call {siteConfig.phoneDisplay}</span>
           </a>
         </div>
@@ -141,15 +141,26 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
   }
   .map-section {
     margin-top: clamp(3rem, 4vw, 4.5rem);
+    max-width: 100%;
+    min-width: 0;
   }
   .map-frame {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 280px;
     margin-top: 1.5rem;
     border: 1px solid var(--color-border);
     background: var(--color-sand);
-    aspect-ratio: 16 / 7;
-    min-height: 280px;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .map-frame {
+      height: 380px;
+    }
   }
   .map-frame iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
