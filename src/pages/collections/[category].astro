@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icons from '../../components/Icons.astro';
+import { collections, getProductsByCategory } from '../../data/collections';
+import { whatsappMessages, buildWhatsAppUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return collections.map((col) => ({
+    params: { category: col.slug },
+    props: { collection: col },
+  }));
+}
+
+const { collection } = Astro.props;
+const products = getProductsByCategory(collection.slug);
+const relatedCollections = collections.filter((c) => c.slug !== collection.slug).slice(0, 3);
+const waHref = buildWhatsAppUrl(
+  whatsappMessages.collection(collection.name),
+  `/collections/${collection.slug}/`
+);
+---
+
+<BaseLayout
+  title={`${collection.name} | M Metal Design`}
+  description={collection.shortDescription}
+  canonicalPath={`/collections/${collection.slug}/`}
+  noindex={collection.status === 'demonstration'}
+  whatsappMessage={whatsappMessages.collection(collection.name)}
+>
+  <InnerHero
+    overline={collection.status === 'demonstration' ? 'Proposed Category — Demonstration' : 'Collection'}
+    title={collection.name}
+    description={collection.shortDescription}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Collections', href: '/collections/' },
+      { label: collection.name },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container cat-split">
+      <div class="cat-split__media">
+        <Image
+          src={collection.image}
+          alt={collection.imageAlt}
+          widths={[480, 800]}
+          sizes="(max-width: 899px) 100vw, 44vw"
+          loading="eager"
+        />
+      </div>
+      <div class="cat-split__body prose">
+        <h2>About {collection.name}</h2>
+        <p>{collection.intro}</p>
+        <h3>Selection Guidance</h3>
+        <p>{collection.selectionGuidance}</p>
+        <h3>Suitable Interior Applications</h3>
+        <ul>
+          {collection.applications.map((app) => (
+            <li>{app}</li>
+          ))}
+        </ul>
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <Icons name="whatsapp" />
+            <span>Enquire About {collection.name}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {products.length > 0 && (
+    <section class="section section--muted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="badge">Demonstration Sample</span>
+            <h2 class="h2-section" style="margin-top: 0.75rem;">Sample Products</h2>
+          </div>
+        </div>
+        <div class="grid grid--3">
+          {products.map((prod) => (
+            <a href={`/collections/${prod.categorySlug}/${prod.slug}/`} class="card">
+              <div class="card__media card__media--4x5">
+                <Image src={prod.image} alt={prod.imageAlt} widths={[400, 720]} loading="lazy" />
+              </div>
+              <div class="card__body">
+                <span class="card__meta">Sample</span>
+                <h3 class="card__title">{prod.name}</h3>
+                <p class="card__desc">{prod.shortDescription}</p>
+                <div class="card__footer">
+                  <span class="card__link">
+                    <span>View Details</span>
+                    <Icons name="arrow-right" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--white">
+    <div class="container">
+      <h2 class="h2-section" style="margin-bottom: 1.75rem;">Related Collections</h2>
+      <div class="grid grid--3">
+        {relatedCollections.map((rel) => (
+          <a href={`/collections/${rel.slug}/`} class="card">
+            <div class="card__media card__media--4x5">
+              <Image src={rel.image} alt={rel.imageAlt} widths={[400, 720]} loading="lazy" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">{rel.name}</h3>
+              <p class="card__desc">{rel.shortDescription}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.collection(collection.name)} />
+</BaseLayout>
+
+<style>
+  .cat-split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: start;
+  }
+  @media (max-width: 899px) {
+    .cat-split {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cat-split__media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+  .cat-split__body h2,
+  .cat-split__body h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .cat-split__body h2:first-child {
+    margin-top: 0;
+  }
+</style>

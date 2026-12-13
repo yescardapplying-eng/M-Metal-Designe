@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Icons from '../components/Icons.astro';
+import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
+import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
+import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+
+const waHref = buildWhatsAppUrl(whatsappMessages.architectural, '/architectural-metalwork/');
+---
+
+<BaseLayout
+  title="Architectural Metalwork in Ahmedabad | M Metal Design"
+  description="Explore architectural metalwork and decorative metal design possibilities for interior spaces in Ahmedabad. Contact M Metal Design to discuss requirements."
+  canonicalPath="/architectural-metalwork/"
+  whatsappMessage={whatsappMessages.architectural}
+>
+  <InnerHero
+    overline="Interior Architecture"
+    title="Architectural Metalwork & Interior Metal Design"
+    description="How decorative and architectural metal elements contribute visual structure, material character, and refined detailing to interior spaces."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Architectural Metalwork' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container arch-split">
+      <div class="prose" data-reveal>
+        <span class="overline">Spatial Detailing</span>
+        <h2 class="h2-section">Structure, Light, and Material Presence.</h2>
+        <hr class="brass-rule" />
+        <p>
+          In contemporary interiors, architectural metalwork bridges the gap between structural
+          framing and decorative accents. Open geometric partitions, minimalist shelving systems,
+          and tailored metal trims help define zones while preserving natural light.
+        </p>
+        <p>
+          Working with steel, brass, copper, and aluminium, M Metal Design explores interior metal
+          design solutions suited to residential and commercial spaces in Ahmedabad and Gujarat.
+        </p>
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <Icons name="whatsapp" />
+            <span>Discuss Architectural Requirements</span>
+          </a>
+        </div>
+      </div>
+      <div class="arch-media-stack" data-reveal>
+        <Image
+          src={partitionsImg}
+          alt="Geometric architectural metal partition screen in warm daylight"
+          widths={[480, 800]}
+          sizes="(max-width: 899px) 100vw, 45vw"
+          loading="lazy"
+        />
+        <Image
+          src={shelvingImg}
+          alt="Minimalist blackened steel and brass open shelving unit"
+          widths={[480, 800]}
+          sizes="(max-width: 899px) 100vw, 45vw"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.architectural} />
+</BaseLayout>
+
+<style>
+  .arch-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: start;
+  }
+  @media (max-width: 899px) {
+    .arch-split {
+      grid-template-columns: 1fr;
+    }
+  }
+  .arch-media-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .arch-media-stack img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+</style>

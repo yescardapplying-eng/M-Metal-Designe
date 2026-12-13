@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import { siteConfig, whatsappMessages } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | M Metal Design"
+  description="Privacy policy for M Metal Design static showcase website, covering WhatsApp, telephone, Instagram, and map links."
+  canonicalPath="/privacy-policy/"
+  whatsappMessage={whatsappMessages.home}
+>
+  <InnerHero
+    overline="Legal Information — Pending Owner Review"
+    title="Privacy Policy"
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container prose">
+      <p>
+        This website for <strong>{siteConfig.brandName}</strong> operates as a static informational
+        and product-showcase website. It does not include user registration, login accounts,
+        shopping carts, or online enquiry forms.
+      </p>
+      <h2>External Communication Links</h2>
+      <p>
+        When you choose to click a WhatsApp link, telephone link, or Instagram profile link, you
+        leave this static website and interact directly with those external platforms under their
+        respective privacy policies.
+      </p>
+      <h2>Embedded Map</h2>
+      <p>
+        The Contact page includes an embedded Google Maps view for Ahmedabad, Gujarat. Loading
+        the map may involve standard technical requests to Google services.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        For questions regarding this policy, please contact us directly by phone at{' '}
+        <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

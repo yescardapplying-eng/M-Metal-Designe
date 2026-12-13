@@ -1,0 +1,87 @@
+---
+import { siteConfig } from '../data/site';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  overline?: string;
+  title: string;
+  description?: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { overline, title, description, breadcrumbs } = Astro.props;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: b.label,
+    ...(b.href ? { item: new URL(b.href, siteConfig.domain).toString() } : {}),
+  })),
+};
+---
+
+<section class="inner-hero section--muted">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((b, idx) => (
+          <li>
+            {b.href && idx < breadcrumbs.length - 1 ? (
+              <a href={b.href}>{b.label}</a>
+            ) : (
+              <span aria-current="page">{b.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    {overline && <span class="overline">{overline}</span>}
+    <h1 class="h1-inner inner-hero__title">{title}</h1>
+    {description && <p class="lead inner-hero__desc">{description}</p>}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</section>
+
+<style>
+  .inner-hero {
+    padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.25rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-right: 0.45rem;
+    color: var(--color-brass);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-copper);
+  }
+
+  .inner-hero__title {
+    max-width: 18ch;
+  }
+
+  .inner-hero__desc {
+    margin: 1rem 0 0;
+  }
+</style>

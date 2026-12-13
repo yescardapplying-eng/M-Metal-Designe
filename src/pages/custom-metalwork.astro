@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Icons from '../components/Icons.astro';
+import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
+
+const waHref = buildWhatsAppUrl(whatsappMessages.custom, '/custom-metalwork/');
+
+const proposedSteps = [
+  { step: '01', title: 'Share Your Design Reference', desc: 'Send inspiration photos, sketches, or interior drawings directly on WhatsApp.' },
+  { step: '02', title: 'Discuss Requirements', desc: 'Review intended placement, approximate dimensions, and functional needs.' },
+  { step: '03', title: 'Explore Material Options', desc: 'Discuss suitability across steel, brass, copper, or aluminium.' },
+  { step: '04', title: 'Discuss Feasibility & Pricing', desc: 'Confirm manufacturing feasibility, timelines, and pricing directly.' },
+];
+---
+
+<BaseLayout
+  title="Custom Metalwork in Ahmedabad | M Metal Design"
+  description="Discuss your custom metal design requirements, reference images, materials and manufacturing possibilities with M Metal Design through WhatsApp or phone."
+  canonicalPath="/custom-metalwork/"
+  noindex={true}
+  whatsappMessage={whatsappMessages.custom}
+>
+  <InnerHero
+    overline="Demonstration Template — Pending Service Confirmation"
+    title="Custom Metal Design & Manufacturing"
+    description="Share your design references, preferred dimensions, and material interests directly through WhatsApp to discuss available possibilities."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Custom Metalwork' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="badge">Proposed Workflow</span>
+          <h2 class="h2-section" style="margin-top: 0.75rem;">How Reference-Based Discussions Work</h2>
+          <p class="section-head__desc">
+            No online upload forms are required. Share your photographs or sketches directly in
+            WhatsApp for a straightforward conversation.
+          </p>
+        </div>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+          <Icons name="whatsapp" />
+          <span>Share Your Design on WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="grid grid--4" data-reveal>
+        {proposedSteps.map((s) => (
+          <div class="step-card">
+            <span class="step-card__num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.custom} />
+</BaseLayout>
+
+<style>
+  .step-card {
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+  }
+  .step-card__num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-brass);
+    margin-bottom: 0.65rem;
+  }
+  .step-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+</style>

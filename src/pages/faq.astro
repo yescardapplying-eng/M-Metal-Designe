@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { homepageFaqs } from '../data/faqs';
+import { whatsappMessages } from '../data/site';
+---
+
+<BaseLayout
+  title="Metal Products & Manufacturing FAQs | M Metal Design"
+  description="Find answers about decorative metal products, materials, pricing enquiries and interior metalwork at M Metal Design in Ahmedabad."
+  canonicalPath="/faq/"
+  whatsappMessage={whatsappMessages.home}
+>
+  <InnerHero
+    overline="Help & Information"
+    title="Frequently Asked Questions"
+    description="Clear answers on our materials, product enquiries, and how to connect with M Metal Design."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container" style="max-width: 880px;">
+      <FaqAccordion items={homepageFaqs} />
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.home} />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import { testimonialsConfig } from '../data/testimonials';
+---
+
+{testimonialsConfig.published && testimonialsConfig.items.length > 0 && (
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="overline">Client Perspectives</span>
+          <h2 class="h2-section">Words from Our Clients</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {testimonialsConfig.items.map((item) => (
+          <blockquote class="testimonial-card">
+            <p class="testimonial-card__quote">“{item.quote}”</p>
+            <footer class="testimonial-card__meta">
+              <strong>{item.author}</strong>
+              {item.designation && <span>{item.designation}</span>}
+              {item.projectType && <span>{item.projectType}</span>}
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import Icons from '../../../components/Icons.astro';
+import { sampleProducts } from '../../../data/collections';
+import { siteConfig as config, whatsappMessages, buildWhatsAppUrl } from '../../../data/site';
+
+export function getStaticPaths() {
+  return sampleProducts.map((prod) => ({
+    params: { category: prod.categorySlug, product: prod.slug },
+    props: { product: prod },
+  }));
+}
+
+const { product } = Astro.props;
+const waHref = buildWhatsAppUrl(
+  whatsappMessages.product(product.name),
+  `/collections/${product.categorySlug}/${product.slug}/`
+);
+---
+
+<BaseLayout
+  title={`${product.name} | ${product.categoryName} | M Metal Design`}
+  description={product.shortDescription}
+  canonicalPath={`/collections/${product.categorySlug}/${product.slug}/`}
+  noindex={product.isDemonstration}
+  whatsappMessage={whatsappMessages.product(product.name)}
+>
+  <section class="section--compact section--muted" style="border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/collections/">Collections</a></li>
+          <li><a href={`/collections/${product.categorySlug}/`}>{product.categoryName}</a></li>
+          <li><span aria-current="page">{product.name}</span></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container product-layout">
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            widths={[600, 1000]}
+            sizes="(max-width: 899px) 100vw, 48vw"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <div class="product-info">
+        {product.isDemonstration && (
+          <span class="badge" style="margin-bottom: 0.85rem;">
+            Demonstration Sample — Not Verified Inventory
+          </span>
+        )}
+        <p class="product-info__cat">{product.categoryName}</p>
+        <h1 class="h1-inner product-info__title">{product.name}</h1>
+        <p class="lead" style="margin-top: 1rem;">{product.description}</p>
+
+        <dl class="product-specs">
+          {product.material && (
+            <div>
+              <dt>Material Options</dt>
+              <dd>{product.material}</dd>
+            </div>
+          )}
+          {product.intendedApplication && (
+            <div>
+              <dt>Intended Application</dt>
+              <dd>{product.intendedApplication}</dd>
+            </div>
+          )}
+          {product.careInstructions && (
+            <div>
+              <dt>Care Instructions</dt>
+              <dd>{product.careInstructions}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Pricing</dt>
+            <dd>Enquire for pricing</dd>
+          </div>
+        </dl>
+
+        <div class="btn-group btn-group--mobile-full" style="margin-top: 2rem;">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <Icons name="whatsapp" />
+            <span>Enquire on WhatsApp</span>
+          </a>
+          <a href={config.phoneHref} class="btn btn--outline">
+            <Icons name="phone" />
+            <span>Call {config.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.product(product.name)} />
+</BaseLayout>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-right: 0.45rem;
+    color: var(--color-brass);
+  }
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    align-items: start;
+  }
+  @media (max-width: 899px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .product-gallery__main {
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    padding: 0.5rem;
+  }
+  .product-gallery__main img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .product-info__cat {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-copper);
+    margin: 0 0 0.5rem;
+  }
+  .product-specs {
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .product-specs > div {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (max-width: 479px) {
+    .product-specs > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+  .product-specs dt {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-copper);
+  }
+  .product-specs dd {
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+</style>

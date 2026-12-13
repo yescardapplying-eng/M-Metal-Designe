@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
+
+const waHref = buildWhatsAppUrl(whatsappMessages.home, '/404/');
+---
+
+<BaseLayout
+  title="Page Not Found | M Metal Design"
+  description="The page you requested could not be found. Return to M Metal Design home or explore our collections."
+  canonicalPath="/404/"
+  noindex={true}
+  whatsappMessage={whatsappMessages.home}
+>
+  <section class="section section--ivory not-found">
+    <div class="container not-found__inner">
+      <span class="overline">Error 404</span>
+      <h1 class="h1-inner">Page Not Found</h1>
+      <p class="lead" style="margin-top: 1rem;">
+        The page you are looking for may have moved or does not exist. Explore our collections or
+        return to the homepage.
+      </p>
+      <div class="btn-group" style="margin-top: 2rem;">
+        <a href="/" class="btn btn--primary">
+          <span>Back to Home</span>
+          <Icons name="arrow-right" />
+        </a>
+        <a href="/collections/" class="btn btn--outline">
+          <span>Explore Collections</span>
+        </a>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+          <Icons name="whatsapp" />
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found__inner {
+    max-width: 680px;
+    padding-block: 2rem;
+  }
+</style>

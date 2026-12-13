@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icons from '../../components/Icons.astro';
+import { blogArticles } from '../../data/blogs';
+import { whatsappMessages } from '../../data/site';
+
+const categories = ['All', ...new Set(blogArticles.map((b) => b.category))];
+---
+
+<BaseLayout
+  title="Metal Décor & Interior Design Blog | M Metal Design"
+  description="Explore useful guides on decorative metal products, interior design, material selection and metal décor care in the M Metal Design journal."
+  canonicalPath="/blogs/"
+  whatsappMessage={whatsappMessages.home}
+>
+  <InnerHero
+    overline="Editorial Insights"
+    title="The Metal Journal"
+    description="Practical guides on decorative metal home décor, interior material selection, architectural metalwork, and surface care."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Blogs' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter articles by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-blog-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid--3" id="blog-grid">
+        {blogArticles.map((post) => (
+          <a href={`/blogs/${post.slug}/`} class="card" data-blog-cat={post.category}>
+            <div class="card__media card__media--16x9">
+              <Image
+                src={post.coverImage}
+                alt={post.coverAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{post.category} &bull; {post.readTime}</span>
+              <h2 class="card__title">{post.title}</h2>
+              <p class="card__desc">{post.excerpt}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>Read Article</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.home} />
+</BaseLayout>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+  }
+  .filter-btn.is-active,
+  .filter-btn:hover {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    border-color: var(--color-charcoal);
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('[data-blog-filter]');
+  const cards = document.querySelectorAll('#blog-grid [data-blog-cat]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-blog-filter');
+      btns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      cards.forEach((card) => {
+        const el = card as HTMLElement;
+        el.style.display =
+          cat === 'All' || el.getAttribute('data-blog-cat') === cat ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Icons from '../components/Icons.astro';
+import { materials } from '../data/materials';
+import { whatsappMessages, buildWhatsAppUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Steel, Brass, Copper & Aluminium | M Metal Design"
+  description="Explore the visual characteristics and interior design applications of steel, brass, copper and aluminium with M Metal Design in Ahmedabad."
+  canonicalPath="/materials-finishes/"
+  whatsappMessage={whatsappMessages.material('Steel, Brass, Copper & Aluminium')}
+>
+  <InnerHero
+    overline="Material Library"
+    title="Materials & Finishes for Decorative Metalwork"
+    description="Explore the visual character, interior applications, and care considerations of steel, brass, copper, and aluminium."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Materials & Finishes' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="material-notice" data-reveal>
+        <p>
+          <strong>Note on Surface Finishes:</strong> Base metal construction and surface finish
+          appearance are distinct. Actual colour and texture may vary depending on lighting,
+          material samples, and finishing methods.
+        </p>
+      </div>
+
+      <div class="materials-list">
+        {materials.map((mat) => (
+          <article id={mat.slug} class="material-row" data-reveal>
+            <div class="material-row__media">
+              <Image
+                src={mat.image}
+                alt={mat.imageAlt}
+                widths={[360, 600]}
+                sizes="(max-width: 767px) 100vw, 340px"
+                loading="lazy"
+              />
+            </div>
+            <div class="material-row__body">
+              <h2 class="h2-section">{mat.name}</h2>
+              <p class="lead" style="margin-top: 0.5rem;">{mat.summary}</p>
+              <dl class="material-specs">
+                <div>
+                  <dt>Visual Appearance</dt>
+                  <dd>{mat.appearance}</dd>
+                </div>
+                <div>
+                  <dt>Suitable Applications</dt>
+                  <dd>{mat.applications}</dd>
+                </div>
+                <div>
+                  <dt>Care Considerations</dt>
+                  <dd>{mat.care}</dd>
+                </div>
+              </dl>
+              <div style="margin-top: 1.5rem;">
+                <a
+                  href={buildWhatsAppUrl(whatsappMessages.material(mat.name), '/materials-finishes/')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                >
+                  <Icons name="whatsapp" />
+                  <span>Discuss {mat.name} Options</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.material('decorative metal')} />
+</BaseLayout>
+
+<style>
+  .material-notice {
+    padding: 1rem 1.25rem;
+    background-color: var(--color-muted-bg);
+    border-left: 3px solid var(--color-brass);
+    margin-bottom: 2.5rem;
+    font-size: 0.9375rem;
+  }
+  .material-notice p {
+    margin: 0;
+  }
+  .materials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .material-row {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--color-border);
+    align-items: start;
+  }
+  @media (max-width: 767px) {
+    .material-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .material-row__media img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+  .material-specs {
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .material-specs dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-copper);
+    margin-bottom: 0.25rem;
+  }
+  .material-specs dd {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+</style>

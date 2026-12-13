@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icons from '../../components/Icons.astro';
+import { collections, sampleProducts } from '../../data/collections';
+import { whatsappMessages } from '../../data/site';
+---
+
+<BaseLayout
+  title="Decorative Metal Product Collections | M Metal Design"
+  description="Explore metal home décor and interior product collections from M Metal Design. Discover relevant designs and connect directly for product enquiries."
+  canonicalPath="/collections/"
+  whatsappMessage={whatsappMessages.home}
+>
+  <InnerHero
+    overline="Product Architecture"
+    title="Metal Home Décor & Interior Product Collections"
+    description="Explore proposed decorative metal categories designed to bring character, texture, and refined proportion into modern interiors."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Collections' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter collections by category">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Categories</button>
+        {collections.map((c) => (
+          <button type="button" class="filter-btn" data-filter={c.slug}>{c.name}</button>
+        ))}
+      </div>
+
+      <div class="grid grid--3" id="collections-grid">
+        {collections.map((col) => (
+          <a
+            href={`/collections/${col.slug}/`}
+            class="card"
+            data-category={col.slug}
+          >
+            <div class="card__media card__media--4x5">
+              <Image
+                src={col.image}
+                alt={col.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">Proposed Category</span>
+              <h2 class="card__title">{col.name}</h2>
+              <p class="card__desc">{col.shortDescription}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>Explore Category</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Demonstration Sample Products -->
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="badge">Demonstration Samples</span>
+          <h2 class="h2-section" style="margin-top: 0.75rem;">Sample Product Templates</h2>
+          <p class="section-head__desc">
+            The items below demonstrate the product detail layout and WhatsApp enquiry flow. They
+            are conceptual samples, not verified in-stock inventory.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid--3">
+        {sampleProducts.map((prod) => (
+          <a href={`/collections/${prod.categorySlug}/${prod.slug}/`} class="card">
+            <div class="card__media card__media--4x5">
+              <Image
+                src={prod.image}
+                alt={prod.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{prod.categoryName}</span>
+              <h3 class="card__title">{prod.name}</h3>
+              <p class="card__desc">{prod.shortDescription}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>View Details</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.home} />
+</BaseLayout>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .filter-btn:hover,
+  .filter-btn.is-active {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    border-color: var(--color-charcoal);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#collections-grid [data-category]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      buttons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      cards.forEach((card) => {
+        const el = card as HTMLElement;
+        el.style.display =
+          filter === 'all' || el.getAttribute('data-category') === filter ? '' : 'none';
+      });
+    });
+  });
+</script>

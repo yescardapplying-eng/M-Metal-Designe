@@ -1,0 +1,69 @@
+/* ==========================================================================
+   M METAL DESIGN — DESIGN SYSTEM TOKENS
+   Luxury Architectural Editorial Palette, Typography & Spacing
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Colours */
+  --color-ivory: #F5F1E8;
+  --color-brass: #B49A6C;
+  --color-copper: #846048;
+  --color-charcoal: #1C1C1C;
+  --color-white: #FFFFFF;
+
+  /* Supporting Neutral Colours */
+  --color-sand: #E8DED0;
+  --color-border: #D9CEBC;
+  --color-text-primary: #35312E;
+  --color-text-secondary: #625C55;
+  --color-muted-bg: #FAF8F3;
+  --color-dark-text: #E8E2D9;
+  --color-charcoal-soft: #262523;
+  --color-charcoal-border: #33302D;
+
+  /* Functional Colours */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #087B54;
+  --color-whatsapp-hover: #066343;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero-h1: clamp(2.25rem, 1.55rem + 3.1vw, 4.75rem);      /* 36px -> 76px */
+  --text-inner-h1: clamp(2.125rem, 1.55rem + 2.4vw, 4rem);       /* 34px -> 64px */
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 3.25rem);           /* 28px -> 52px */
+  --text-h3: clamp(1.5rem, 1.32rem + 0.7vw, 2rem);               /* 24px -> 32px */
+  --text-card-title: clamp(1.3125rem, 1.2rem + 0.45vw, 1.6875rem); /* 21px -> 27px */
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);    /* 17px -> 19px */
+  --text-body: clamp(0.9375rem, 0.91rem + 0.14vw, 1.0625rem);    /* 15px -> 17px */
+  --text-nav: 0.9375rem;                                          /* 15px */
+  --text-btn: 0.9375rem;                                          /* 15px */
+  --text-label: 0.75rem;                                          /* 12px */
+
+  /* Layout & Container */
+  --container-max: 1380px;
+  --gutter: clamp(1.125rem, 0.5rem + 3vw, 4.5rem);               /* 18px -> 72px */
+  --section-space: clamp(3rem, 2rem + 4.5vw, 7rem);              /* 48px -> 112px */
+  --section-space-compact: clamp(2.25rem, 1.5rem + 2.5vw, 4.5rem);
+
+  /* Radii & Borders */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-med: 320ms;
+  --dur-reveal: 550ms;
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-header: 60;
+  --z-drawer: 80;
+  --z-lightbox: 100;
+}

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { inspirationGallery } from '../../data/projects';
+import { whatsappMessages } from '../../data/site';
+---
+
+<BaseLayout
+  title="Metalwork Gallery & Projects | M Metal Design"
+  description="Discover metalwork imagery, decorative metal design inspiration and verified interior projects from M Metal Design."
+  canonicalPath="/projects/"
+  whatsappMessage={whatsappMessages.project('your design inspiration')}
+>
+  <InnerHero
+    overline="Visual Gallery"
+    title="Metalwork Projects & Design Inspiration"
+    description="Conceptual interior metalwork compositions illustrating how decorative metal products and architectural framing integrate into modern spaces."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="gallery-notice" data-reveal>
+        <p>
+          <strong>Note on Gallery Content:</strong> The images below represent conceptual design
+          inspiration. Verified client project photographs will be added to this gallery once
+          supplied and approved.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {inspirationGallery.map((item) => (
+          <article class="card" data-reveal>
+            <div class="card__media card__media--4x5">
+              <Image
+                src={item.image}
+                alt={item.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{item.category}</span>
+              <h2 class="card__title">{item.title}</h2>
+              <p class="card__desc">{item.summary}</p>
+              <p class="card__note">{item.materialsNote}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.project('the gallery')} />
+</BaseLayout>
+
+<style>
+  .gallery-notice {
+    padding: 1rem 1.25rem;
+    background-color: var(--color-muted-bg);
+    border-left: 3px solid var(--color-brass);
+    margin-bottom: 2.25rem;
+    font-size: 0.9375rem;
+  }
+  .gallery-notice p {
+    margin: 0;
+  }
+  .card__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-copper);
+    font-weight: 500;
+  }
+</style>

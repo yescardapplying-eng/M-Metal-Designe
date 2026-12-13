@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import Icons from '../components/Icons.astro';
+import { siteConfig, whatsappMessages, buildWhatsAppUrl } from '../data/site';
+
+const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
+---
+
+<BaseLayout
+  title="Contact M Metal Design | Ahmedabad, Gujarat"
+  description="Contact M Metal Design in Ahmedabad for decorative metal products and interior metalwork. Connect directly through WhatsApp or call +91 7048336343."
+  canonicalPath="/contact/"
+  whatsappMessage={whatsappMessages.contact}
+>
+  <InnerHero
+    overline="Let's Talk Metal"
+    title="Contact M Metal Design"
+    description="Have a question about decorative metal products, interior metalwork, or material options? Connect directly through WhatsApp or phone."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="grid grid--4" data-reveal>
+        <div class="contact-card">
+          <Icons name="phone" class="contact-card__icon" />
+          <h2>Call Us</h2>
+          <p>Speak directly regarding products, materials, and enquiries.</p>
+          <a href={siteConfig.phoneHref} class="contact-card__link">{siteConfig.phoneDisplay}</a>
+        </div>
+
+        <div class="contact-card">
+          <Icons name="whatsapp" class="contact-card__icon" />
+          <h2>WhatsApp</h2>
+          <p>Share product names, dimensions, or design references directly.</p>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="contact-card__link">
+            Start WhatsApp Chat
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <Icons name="map-pin" class="contact-card__icon" />
+          <h2>Location</h2>
+          <p>{siteConfig.location.display}</p>
+          <span class="contact-card__note">Exact street address confirmed upon enquiry.</span>
+        </div>
+
+        <div class="contact-card">
+          <Icons name="instagram" class="contact-card__icon" />
+          <h2>Instagram</h2>
+          <p>Explore updates and visual inspirations on our profile.</p>
+          <a
+            href={siteConfig.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card__link"
+          >
+            {siteConfig.instagramHandle}
+          </a>
+        </div>
+      </div>
+
+      <!-- Google Maps Section -->
+      <div class="map-section" data-reveal>
+        <div class="map-section__head">
+          <div>
+            <span class="overline">Service Region</span>
+            <h2 class="h2-section">Ahmedabad, Gujarat</h2>
+            <p class="lead" style="margin-top: 0.5rem;">
+              Currently displaying an Ahmedabad city-level map. Please contact us via WhatsApp or
+              phone to confirm the exact business address and visiting arrangements.
+            </p>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Map of Ahmedabad, Gujarat, India — M Metal Design"
+            src={siteConfig.location.mapEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="contact-cta-box" data-reveal>
+        <h2>Ready to Discuss Your Requirements?</h2>
+        <div class="btn-group btn-group--mobile-full">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <Icons name="whatsapp" />
+            <span>WhatsApp Us</span>
+          </a>
+          <a href={siteConfig.phoneHref} class="btn btn--primary">
+            <Icons name="phone" />
+            <span>Call {siteConfig.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-card {
+    padding: 1.75rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .contact-card__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-copper);
+    margin-bottom: 0.35rem;
+  }
+  .contact-card h2 {
+    font-size: 1.4rem;
+  }
+  .contact-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+  .contact-card__link {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .contact-card__note {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--color-copper);
+  }
+  .map-section {
+    margin-top: clamp(3rem, 4vw, 4.5rem);
+  }
+  .map-frame {
+    margin-top: 1.5rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-sand);
+    aspect-ratio: 16 / 7;
+    min-height: 280px;
+  }
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .contact-cta-box {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-radius: var(--radius-xs);
+  }
+  .contact-cta-box h2 {
+    color: var(--color-ivory);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.1rem);
+  }
+</style>

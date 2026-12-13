@@ -1,0 +1,695 @@
+---
+import { siteConfig, buildWhatsAppUrl, whatsappMessages } from '../data/site';
+import { collections } from '../data/collections';
+import Icons from './Icons.astro';
+
+const currentPath = Astro.url.pathname;
+const whatsappHref = buildWhatsAppUrl(whatsappMessages.home, currentPath);
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="site-header" id="site-header">
+  <!-- Desktop Top Information Bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <Icons name="map-pin" class="topbar__icon" />
+        <span>{siteConfig.location.display}</span>
+      </div>
+      <div class="topbar__right">
+        <a href={siteConfig.phoneHref} class="topbar__link">
+          <Icons name="phone" class="topbar__icon" />
+          <span>{siteConfig.phoneDisplay}</span>
+        </a>
+        <span class="topbar__sep" aria-hidden="true">|</span>
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="topbar__link"
+          aria-label="Follow M Metal Design on Instagram"
+        >
+          <Icons name="instagram" class="topbar__icon" />
+          <span>{siteConfig.instagramHandle}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <div class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__logo" aria-label={`${siteConfig.brandName} Home`}>
+        <img
+          src={siteConfig.branding.logoMain}
+          alt={siteConfig.brandName}
+          width="220"
+          height="72"
+          loading="eager"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li>
+            <a href="/" class={`nav-link ${isActive('/') ? 'is-active' : ''}`}>Home</a>
+          </li>
+          <li>
+            <a href="/about/" class={`nav-link ${isActive('/about/') ? 'is-active' : ''}`}>About Us</a>
+          </li>
+          <li class="nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class={`nav-link nav-dropdown__btn ${isActive('/collections/') ? 'is-active' : ''}`}
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              <span>Collections</span>
+              <Icons name="chevron-down" class="nav-chevron" />
+            </button>
+            <div class="dropdown-panel" role="menu">
+              <a href="/collections/" class="dropdown-item dropdown-item--all" role="menuitem">
+                All Collections
+              </a>
+              <div class="dropdown-divider" aria-hidden="true"></div>
+              {collections.map((col) => (
+                <a href={`/collections/${col.slug}/`} class="dropdown-item" role="menuitem">
+                  {col.name}
+                </a>
+              ))}
+            </div>
+          </li>
+          <li class="nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class={`nav-link nav-dropdown__btn ${
+                isActive('/architectural-metalwork/') ||
+                isActive('/custom-metalwork/') ||
+                isActive('/materials-finishes/')
+                  ? 'is-active'
+                  : ''
+              }`}
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              <span>Our Expertise</span>
+              <Icons name="chevron-down" class="nav-chevron" />
+            </button>
+            <div class="dropdown-panel" role="menu">
+              <a href="/architectural-metalwork/" class="dropdown-item" role="menuitem">
+                Architectural Metalwork
+              </a>
+              <a href="/custom-metalwork/" class="dropdown-item" role="menuitem">
+                Custom Metalwork
+              </a>
+              <a href="/materials-finishes/" class="dropdown-item" role="menuitem">
+                Materials &amp; Finishes
+              </a>
+            </div>
+          </li>
+          <li>
+            <a href="/projects/" class={`nav-link ${isActive('/projects/') ? 'is-active' : ''}`}>Projects</a>
+          </li>
+          <li>
+            <a href="/blogs/" class={`nav-link ${isActive('/blogs/') ? 'is-active' : ''}`}>Blogs</a>
+          </li>
+          <li>
+            <a href="/contact/" class={`nav-link ${isActive('/contact/') ? 'is-active' : ''}`}>Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary navbar__cta"
+        >
+          <Icons name="whatsapp" />
+          <span>Let's Talk</span>
+        </a>
+
+        <a
+          href={siteConfig.phoneHref}
+          class="mobile-icon-btn"
+          aria-label={`Call ${siteConfig.phoneDisplay}`}
+        >
+          <Icons name="phone" />
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-open"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <Icons name="menu" />
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" hidden>
+  <div class="mobile-drawer__backdrop" data-drawer-close></div>
+  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__head">
+      <a href="/" class="mobile-drawer__logo" aria-label={`${siteConfig.brandName} Home`}>
+        <img src={siteConfig.branding.logoMain} alt={siteConfig.brandName} width="165" height="54" />
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-close"
+        aria-label="Close navigation menu"
+      >
+        <Icons name="close" />
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Mobile Menu">
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/about/" class="mobile-nav-link">About Us</a>
+
+      <details class="mobile-accordion">
+        <summary class="mobile-nav-link mobile-accordion__trigger">
+          <span>Collections</span>
+          <Icons name="chevron-down" />
+        </summary>
+        <div class="mobile-accordion__body">
+          <a href="/collections/" class="mobile-sub-link">All Collections</a>
+          {collections.map((col) => (
+            <a href={`/collections/${col.slug}/`} class="mobile-sub-link">
+              {col.name}
+            </a>
+          ))}
+        </div>
+      </details>
+
+      <details class="mobile-accordion">
+        <summary class="mobile-nav-link mobile-accordion__trigger">
+          <span>Our Expertise</span>
+          <Icons name="chevron-down" />
+        </summary>
+        <div class="mobile-accordion__body">
+          <a href="/architectural-metalwork/" class="mobile-sub-link">Architectural Metalwork</a>
+          <a href="/custom-metalwork/" class="mobile-sub-link">Custom Metalwork</a>
+          <a href="/materials-finishes/" class="mobile-sub-link">Materials &amp; Finishes</a>
+        </div>
+      </details>
+
+      <a href="/projects/" class="mobile-nav-link">Projects</a>
+      <a href="/blogs/" class="mobile-nav-link">Blogs</a>
+      <a href="/faq/" class="mobile-nav-link">FAQs</a>
+      <a href="/contact/" class="mobile-nav-link">Contact Us</a>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp"
+        style="width: 100%;"
+      >
+        <Icons name="whatsapp" />
+        <span>WhatsApp Us</span>
+      </a>
+      <div class="mobile-drawer__meta">
+        <a href={siteConfig.phoneHref} class="mobile-meta-link">
+          <Icons name="phone" />
+          <span>{siteConfig.phoneDisplay}</span>
+        </a>
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-meta-link"
+        >
+          <Icons name="instagram" />
+          <span>{siteConfig.instagramHandle}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--color-ivory);
+    transition: border-color var(--dur-fast) var(--ease-editorial);
+  }
+
+  .site-header.is-scrolled .navbar {
+    border-bottom-color: var(--color-border);
+  }
+
+  /* Topbar */
+  .topbar {
+    background-color: var(--color-charcoal);
+    color: var(--color-dark-text);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    padding-block: 0.45rem;
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .topbar__left,
+  .topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topbar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color var(--dur-fast) var(--ease-editorial);
+  }
+
+  .topbar__link:hover {
+    color: var(--color-brass);
+  }
+
+  .topbar__icon {
+    width: 14px;
+    height: 14px;
+    color: var(--color-brass);
+  }
+
+  .topbar__sep {
+    opacity: 0.35;
+  }
+
+  @media (max-width: 1023px) {
+    .topbar {
+      display: none;
+    }
+  }
+
+  /* Navbar */
+  .navbar {
+    border-bottom: 1px solid rgba(217, 206, 188, 0.55);
+    background-color: rgba(245, 241, 232, 0.96);
+    backdrop-filter: blur(8px);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 76px;
+  }
+
+  .navbar__logo img {
+    width: clamp(148px, 14vw, 215px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Desktop Nav */
+  .desktop-nav {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.4vw, 1.85rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--text-nav);
+    font-weight: 500;
+    color: var(--color-charcoal);
+    padding-block: 0.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-editorial);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--color-brass);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-editorial);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--color-copper);
+  }
+
+  .nav-link.is-active::after,
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-chevron {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--dur-fast) var(--ease-editorial);
+  }
+
+  .nav-dropdown[data-open='true'] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .dropdown-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 250px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity var(--dur-fast) var(--ease-editorial),
+      transform var(--dur-fast) var(--ease-editorial),
+      visibility var(--dur-fast);
+    z-index: var(--z-header);
+  }
+
+  .nav-dropdown[data-open='true'] .dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @media (hover: hover) {
+    .nav-dropdown:hover .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    transition: background-color var(--dur-fast), color var(--dur-fast);
+  }
+
+  .dropdown-item:hover {
+    background-color: var(--color-muted-bg);
+    color: var(--color-copper);
+  }
+
+  .dropdown-item--all {
+    font-weight: 600;
+    color: var(--color-charcoal);
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 0.35rem 0;
+  }
+
+  /* Actions */
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .navbar__cta {
+      display: inline-flex;
+      min-height: 42px;
+      padding: 0.6rem 1.25rem;
+    }
+  }
+
+  .mobile-icon-btn,
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-muted-bg);
+    color: var(--color-charcoal);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+  }
+
+  .mobile-icon-btn svg,
+  .mobile-menu-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-icon-btn,
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(28, 28, 28, 0.55);
+  }
+
+  .mobile-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100vw, 380px);
+    height: 100%;
+    background-color: var(--color-ivory);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .mobile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-drawer__nav {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-grow: 1;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    border-bottom: 1px solid rgba(217, 206, 188, 0.5);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-accordion__trigger svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--dur-fast);
+  }
+
+  .mobile-accordion[open] .mobile-accordion__trigger svg {
+    transform: rotate(180deg);
+  }
+
+  .mobile-accordion__body {
+    display: flex;
+    flex-direction: column;
+    padding: 0.35rem 0 0.75rem 0.75rem;
+    border-bottom: 1px solid rgba(217, 206, 188, 0.5);
+  }
+
+  .mobile-sub-link {
+    padding: 0.55rem 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .mobile-drawer__footer {
+    padding: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-muted-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-drawer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mobile-meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+  }
+
+  .mobile-meta-link svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-copper);
+  }
+</style>
+
+<script>
+  // Sticky border on scroll
+  const header = document.getElementById('site-header');
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Accessible desktop dropdowns (click, touch, Escape)
+  const dropdowns = document.querySelectorAll('[data-dropdown]');
+  const closeAllDropdowns = () => {
+    dropdowns.forEach((dd) => {
+      dd.setAttribute('data-open', 'false');
+      const btn = dd.querySelector('button');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector('button');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.getAttribute('data-open') === 'true';
+      closeAllDropdowns();
+      if (!isOpen) {
+        dd.setAttribute('data-open', 'true');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', closeAllDropdowns);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      closeDrawer();
+    }
+  });
+
+  // Mobile drawer
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = drawer?.querySelector('[data-drawer-close]');
+
+  function openDrawer() {
+    if (!drawer || !openBtn) return;
+    drawer.hidden = false;
+    drawer.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer || !openBtn || drawer.hidden) return;
+    drawer.hidden = true;
+    drawer.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    openBtn.focus();
+  }
+
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+</script>

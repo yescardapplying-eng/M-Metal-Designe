@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icons from '../../components/Icons.astro';
+import { blogArticles } from '../../data/blogs';
+import { siteConfig, whatsappMessages, buildWhatsAppUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return blogArticles.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const relatedPosts = blogArticles.filter((b) => b.slug !== post.slug).slice(0, 3);
+const waHref = buildWhatsAppUrl(whatsappMessages.home, `/blogs/${post.slug}/`);
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.publishedDate,
+  author: {
+    '@type': 'Organization',
+    name: post.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.brandName,
+  },
+  mainEntityOfPage: new URL(`/blogs/${post.slug}/`, siteConfig.domain).toString(),
+};
+---
+
+<BaseLayout
+  title={`${post.title} | M Metal Design`}
+  description={post.excerpt}
+  canonicalPath={`/blogs/${post.slug}/`}
+  ogType="article"
+  whatsappMessage={whatsappMessages.home}
+  structuredData={blogSchema}
+>
+  <article>
+    <header class="section--compact section--muted" style="border-bottom: 1px solid var(--color-border);">
+      <div class="container article-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blogs/">Blogs</a></li>
+            <li><span aria-current="page">{post.category}</span></li>
+          </ol>
+        </nav>
+        <span class="overline">{post.category} &bull; {post.readTime}</span>
+        <h1 class="h1-inner">{post.title}</h1>
+        <p class="lead" style="margin-top: 1rem;">{post.excerpt}</p>
+        <p class="article-meta">
+          By {post.author} &bull; Published <time datetime={post.publishedDate}>{post.publishedDate}</time>
+        </p>
+      </div>
+    </header>
+
+    <section class="section section--ivory">
+      <div class="container article-body">
+        <div class="article-cover">
+          <Image
+            src={post.coverImage}
+            alt={post.coverAlt}
+            widths={[640, 1200]}
+            sizes="(max-width: 900px) 100vw, 820px"
+            loading="eager"
+          />
+        </div>
+
+        <div class="prose article-prose">
+          {post.sections.map((sec) => (
+            <section>
+              <h2>{sec.heading}</h2>
+              {sec.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul>
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          {post.relatedLinks.length > 0 && (
+            <div class="article-related-links">
+              <h3>Explore Further</h3>
+              <div class="btn-group">
+                {post.relatedLinks.map((rl) => (
+                  <a href={rl.href} class="btn btn--outline">
+                    <span>{rl.label}</span>
+                    <Icons name="arrow-right" />
+                  </a>
+                ))}
+                <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+                  <Icons name="whatsapp" />
+                  <span>Ask on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="section section--muted">
+    <div class="container">
+      <h2 class="h2-section" style="margin-bottom: 1.75rem;">More from The Metal Journal</h2>
+      <div class="grid grid--3">
+        {relatedPosts.map((rel) => (
+          <a href={`/blogs/${rel.slug}/`} class="card">
+            <div class="card__media card__media--16x9">
+              <Image src={rel.coverImage} alt={rel.coverAlt} widths={[400, 720]} loading="lazy" />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{rel.category}</span>
+              <h3 class="card__title">{rel.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta whatsappMessage={whatsappMessages.home} />
+</BaseLayout>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-right: 0.45rem;
+    color: var(--color-brass);
+  }
+  .article-head {
+    max-width: 860px;
+  }
+  .article-meta {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+  .article-body {
+    max-width: 860px;
+  }
+  .article-cover {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--color-border);
+  }
+  .article-cover img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .article-prose h2 {
+    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 2rem);
+    margin: 2rem 0 0.75rem;
+  }
+  .article-prose ul {
+    padding-left: 1.25rem;
+    margin: 1rem 0;
+  }
+  .article-prose li + li {
+    margin-top: 0.45rem;
+  }
+  .article-related-links {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .article-related-links h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+</style>

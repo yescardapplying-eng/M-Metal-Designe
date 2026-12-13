@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InnerHero from '../components/InnerHero.astro';
+import { siteConfig, whatsappMessages } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms & Conditions | M Metal Design"
+  description="Website terms and conditions for M Metal Design, an enquiry-based decorative metal products showcase in Ahmedabad."
+  canonicalPath="/terms-conditions/"
+  whatsappMessage={whatsappMessages.home}
+>
+  <InnerHero
+    overline="Legal Information — Pending Owner Review"
+    title="Terms & Conditions"
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Terms & Conditions' }]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container prose">
+      <h2>General Website Information</h2>
+      <p>
+        This website presents general information about <strong>{siteConfig.brandName}</strong>,
+        decorative metal products, and interior metalwork possibilities.
+      </p>
+      <h2>Imagery &amp; Descriptions</h2>
+      <p>
+        Conceptual and sample imagery is provided for visual inspiration. Actual material tones,
+        surface finishes, and dimensions may vary and should be confirmed directly before placing
+        any order.
+      </p>
+      <h2>Availability &amp; Quotations</h2>
+      <p>
+        This website does not support online purchasing. All product availability, specifications,
+        pricing, and delivery arrangements are discussed directly via WhatsApp or telephone.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

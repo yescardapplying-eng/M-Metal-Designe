@@ -1,0 +1,146 @@
+---
+import { siteConfig, buildWhatsAppUrl } from '../data/site';
+import Icons from './Icons.astro';
+
+interface Props {
+  whatsappMessage: string;
+}
+
+const { whatsappMessage } = Astro.props;
+const whatsappHref = buildWhatsAppUrl(whatsappMessage, Astro.url.pathname);
+---
+
+<!-- Desktop Floating Buttons -->
+<div class="floating-contact" aria-label="Quick Contact Actions">
+  <a
+    href={siteConfig.phoneHref}
+    class="floating-btn floating-btn--call"
+    aria-label={`Call ${siteConfig.phoneDisplay}`}
+    title={`Call ${siteConfig.phoneDisplay}`}
+  >
+    <Icons name="phone" />
+    <span class="sr-only">Call Now</span>
+  </a>
+  <a
+    href={whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-btn floating-btn--whatsapp"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+  >
+    <Icons name="whatsapp" />
+    <span class="sr-only">WhatsApp</span>
+  </a>
+</div>
+
+<!-- Mobile Sticky Bottom Action Bar -->
+<div class="mobile-sticky-bar" aria-label="Mobile Contact Bar">
+  <a href={siteConfig.phoneHref} class="mobile-bar-btn mobile-bar-btn--call">
+    <Icons name="phone" />
+    <span>Call Now</span>
+  </a>
+  <a
+    href={whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mobile-bar-btn mobile-bar-btn--whatsapp"
+  >
+    <Icons name="whatsapp" />
+    <span>WhatsApp</span>
+  </a>
+</div>
+
+<style>
+  .floating-contact {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .floating-contact {
+      display: none;
+    }
+  }
+
+  .floating-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: transform var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast);
+  }
+
+  .floating-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .floating-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .floating-btn--call {
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .floating-btn--whatsapp {
+    background-color: var(--color-whatsapp-dark);
+    color: var(--color-white);
+  }
+
+  /* Mobile Sticky Bar */
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-sticky);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--color-charcoal);
+      border-top: 1px solid var(--color-charcoal-border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  }
+
+  .mobile-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 54px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .mobile-bar-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-bar-btn--call {
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .mobile-bar-btn--whatsapp {
+    background-color: var(--color-whatsapp-dark);
+    color: var(--color-white);
+  }
+</style>

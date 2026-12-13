@@ -1,0 +1,936 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+import { siteConfig, buildWhatsAppUrl, whatsappMessages } from '../data/site';
+import { collections } from '../data/collections';
+import { materials } from '../data/materials';
+import { inspirationGallery } from '../data/projects';
+import { blogArticles } from '../data/blogs';
+import { homepageFaqs } from '../data/faqs';
+
+import heroDesktopImg from '../assets/images/metal-home-decor-interior-hero.jpg';
+import heroMobileImg from '../assets/images/metal-home-decor-interior-mobile.jpg';
+import partitionsImg from '../assets/images/architectural-metal-partition-screen.jpg';
+import shelvingImg from '../assets/images/interior-architectural-metal-shelving.jpg';
+import decorImg from '../assets/images/copper-brass-decorative-home-decor.jpg';
+import mirrorsImg from '../assets/images/decorative-brass-mirror-frame.jpg';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.brandName,
+  url: siteConfig.domain,
+};
+
+const latestBlogs = blogArticles.slice(0, 3);
+const homeWaHref = buildWhatsAppUrl(whatsappMessages.home, '/');
+const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
+---
+
+<BaseLayout
+  title="Metal Home Décor Manufacturer Ahmedabad | M Metal Design"
+  description="Explore decorative metal products, metal home décor and interior architectural metalwork from M Metal Design in Ahmedabad. Connect via WhatsApp or call."
+  canonicalPath="/"
+  whatsappMessage={whatsappMessages.home}
+  structuredData={websiteSchema}
+>
+  <!-- SECTION 02: PREMIUM HERO -->
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={heroDesktopImg}
+        alt="Contemporary warm ivory living space featuring an arched brushed-brass metal mirror frame and minimalist console"
+        class="hero__img hero__img--desktop"
+        widths={[960, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Image
+        src={heroMobileImg}
+        alt="Warm ivory entryway with an arched brushed-brass metal mirror and copper decorative bowl"
+        class="hero__img hero__img--mobile"
+        widths={[480, 800]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero__scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="container hero__content">
+      <div class="hero__box">
+        <span class="overline">Ahmedabad, Gujarat &bull; Interior Metalwork</span>
+        <p class="hero__brand-display" aria-hidden="true">
+          Metal. Reimagined.<br />Spaces. Transformed.
+        </p>
+        <h1 class="h1-hero hero__title">
+          Metal Home Décor &amp; Architectural Metalwork in Ahmedabad
+        </h1>
+        <p class="hero__desc">
+          Discover decorative metal creations and interior metal design solutions from M Metal
+          Design in Ahmedabad, Gujarat. Explore the possibilities of steel, brass, copper and
+          aluminium through thoughtfully designed products for distinctive interior spaces.
+        </p>
+        <div class="btn-group btn-group--mobile-full">
+          <a href="/collections/" class="btn btn--brass">
+            <span>Explore Collections</span>
+            <Icons name="arrow-right" />
+          </a>
+          <a
+            href={homeWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-light"
+          >
+            <Icons name="whatsapp" />
+            <span>Discuss Your Project</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: MATERIAL EXPERTISE STRIP -->
+  <section class="section--compact section--charcoal materials-strip">
+    <div class="container">
+      <div class="materials-strip__head">
+        <h2 class="materials-strip__title">Four Materials. Endless Design Possibilities.</h2>
+      </div>
+      <div class="materials-strip__grid">
+        {materials.map((mat) => (
+          <a href={`/materials-finishes/#${mat.slug}`} class="material-pill">
+            <Icons name={mat.slug as 'steel' | 'brass' | 'copper' | 'aluminium'} class="material-pill__icon" />
+            <span>{mat.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: BRAND INTRODUCTION -->
+  <section class="section section--ivory">
+    <div class="container split-grid">
+      <div class="split-grid__media" data-reveal>
+        <div class="editorial-frame">
+          <Image
+            src={decorImg}
+            alt="Decorative copper-toned vessel and brushed brass tray on dark stone"
+            widths={[480, 800]}
+            sizes="(max-width: 900px) 100vw, 46vw"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="split-grid__body" data-reveal>
+        <span class="overline">THE ART OF METAL</span>
+        <h2 class="h2-section">Where Metal Meets Imagination.</h2>
+        <hr class="brass-rule" />
+        <div class="prose">
+          <p>
+            M Metal Design is an Ahmedabad-based metal manufacturing business focused on decorative
+            metal products, home décor and interior architectural metalwork.
+          </p>
+          <p>
+            Working with materials including steel, brass, copper and aluminium, the brand brings
+            together metal design and interior aesthetics to explore distinctive possibilities for
+            modern spaces.
+          </p>
+        </div>
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a href="/about/" class="btn btn--primary">
+            <span>Discover Our Story</span>
+            <Icons name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: PRODUCT COLLECTIONS -->
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Curated Categories</span>
+          <h2 class="h2-section">Discover Our Metal Collections</h2>
+          <p class="section-head__desc">
+            Explore decorative metal designs and interior product possibilities that bring
+            character, texture and refined material details into thoughtfully designed spaces.
+          </p>
+        </div>
+        <a href="/collections/" class="btn btn--outline">
+          <span>View All Collections</span>
+          <Icons name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {collections.map((col) => (
+          <a href={`/collections/${col.slug}/`} class="card" data-reveal>
+            <div class="card__media card__media--4x5">
+              <Image
+                src={col.image}
+                alt={col.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">Proposed Category</span>
+              <h3 class="card__title">{col.name}</h3>
+              <p class="card__desc">{col.shortDescription}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>Explore Category</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: FEATURED PRODUCTS (Clean Empty-State Until Verified Inventory) -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Catalogue Showcase</span>
+          <h2 class="h2-section">Designed to Make a Statement</h2>
+          <p class="section-head__desc">
+            Our verified product catalogue is currently being curated for online showcase. Connect
+            with us directly on WhatsApp to request available designs, dimensions, and pricing.
+          </p>
+        </div>
+        <a
+          href={homeWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          <Icons name="whatsapp" />
+          <span>Request Catalogue on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: ARCHITECTURAL METALWORK -->
+  <section class="arch-feature">
+    <div class="arch-feature__media">
+      <Image
+        src={partitionsImg}
+        alt="Architectural open geometric metal partition screen in warm daylight"
+        widths={[768, 1440]}
+        sizes="100vw"
+        loading="lazy"
+      />
+      <div class="arch-feature__overlay" aria-hidden="true"></div>
+    </div>
+    <div class="container arch-feature__content" data-reveal>
+      <div class="arch-feature__box">
+        <span class="overline">INTERIOR ARCHITECTURE</span>
+        <h2 class="h2-section">Metalwork Beyond Decoration.</h2>
+        <p>
+          Metal plays an important role in defining the visual character of interior spaces. From
+          decorative details to architectural elements, thoughtful metalwork can introduce texture,
+          structure and a distinctive design language.
+        </p>
+        <a href="/architectural-metalwork/" class="btn btn--brass">
+          <span>Explore Architectural Metalwork</span>
+          <Icons name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 08: CUSTOM METAL DESIGN (Conditional Demonstration) -->
+  <section class="section section--sand">
+    <div class="container custom-banner" data-reveal>
+      <div class="custom-banner__text">
+        <span class="badge">Enquiry-Based Discussion</span>
+        <h2 class="h2-section" style="margin-top: 0.75rem;">Your Vision. Expressed in Metal.</h2>
+        <p class="lead" style="margin-top: 0.85rem;">
+          Have a metal design reference or an idea for your interior? Share your inspiration,
+          preferred dimensions and material requirements directly through WhatsApp to discuss
+          available design and manufacturing possibilities.
+        </p>
+      </div>
+      <div class="custom-banner__cta">
+        <a
+          href={customWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+        >
+          <Icons name="whatsapp" />
+          <span>Share Your Design on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 09: MATERIALS AND FINISHES -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Material Library</span>
+          <h2 class="h2-section">The Beauty of Every Material.</h2>
+        </div>
+        <a href="/materials-finishes/" class="btn btn--outline">
+          <span>Explore Materials &amp; Finishes</span>
+          <Icons name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="grid grid--4">
+        {materials.map((mat) => (
+          <a href={`/materials-finishes/#${mat.slug}`} class="card" data-reveal>
+            <div class="card__media card__media--1x1">
+              <Image
+                src={mat.image}
+                alt={mat.imageAlt}
+                widths={[360, 600]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">{mat.name}</h3>
+              <p class="card__desc">{mat.summary}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>View Material</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: INTERIOR APPLICATIONS -->
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Spatial Possibilities</span>
+          <h2 class="h2-section">Metal for Inspired Spaces.</h2>
+          <p class="section-head__desc">
+            From residential interiors to conceptual commercial applications, decorative metalwork
+            adapts naturally across diverse interior environments.
+          </p>
+        </div>
+      </div>
+
+      <div class="apps-grid" data-reveal>
+        <div class="app-item">
+          <span class="app-item__num">01</span>
+          <h3>Residential Interiors</h3>
+          <p>Entryway mirrors, console accents, and decorative metal details for modern homes.</p>
+        </div>
+        <div class="app-item">
+          <span class="app-item__num">02</span>
+          <h3>Living &amp; Dining Spaces</h3>
+          <p>Open-frame partitions, shelving, and sculptural focal pieces that define zones.</p>
+        </div>
+        <div class="app-item">
+          <span class="app-item__num">03</span>
+          <h3>Bedrooms &amp; Dressing Areas</h3>
+          <p>Minimalist full-length mirror frames and warm metallic bedside accents.</p>
+        </div>
+        <div class="app-item">
+          <span class="app-item__num">04</span>
+          <h3>Hospitality &amp; Retail Inspiration</h3>
+          <p>Conceptual architectural metalwork for boutique lobbies, cafés, and studios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: MANUFACTURING AND CRAFTSMANSHIP -->
+  <section class="section section--ivory">
+    <div class="container split-grid split-grid--reverse">
+      <div class="split-grid__media" data-reveal>
+        <div class="editorial-frame">
+          <Image
+            src={shelvingImg}
+            alt="Minimalist blackened steel and brushed brass open shelving unit in a modern residence"
+            widths={[480, 800]}
+            sizes="(max-width: 900px) 100vw, 46vw"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="split-grid__body" data-reveal>
+        <span class="overline">ATTENTION TO EVERY DETAIL</span>
+        <h2 class="h2-section">The Craft Behind the Creation.</h2>
+        <hr class="brass-rule" />
+        <div class="prose">
+          <p>
+            Every decorative metal piece begins with proportion, material selection, and careful
+            attention to surface appearance. From clean linear framing to warm metallic accents,
+            thoughtful execution shapes how metalwork interacts with light and surrounding surfaces.
+          </p>
+          <p>
+            Connect with our team in Ahmedabad to discuss available manufacturing capabilities and
+            material options for your interior requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: WHY M METAL DESIGN -->
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Our Approach</span>
+          <h2 class="h2-section">Thoughtful Metal Design for Distinctive Interiors.</h2>
+        </div>
+      </div>
+
+      <div class="grid grid--3" data-reveal>
+        <div class="feature-box">
+          <h3>Interior-Focused Metal Design</h3>
+          <p>Products and architectural details conceived specifically for contemporary interior spaces.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Material Versatility</h3>
+          <p>Working across steel, brass, copper, and aluminium to suit varied design palettes.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Decorative Product Expertise</h3>
+          <p>Focused on mirrors, wall décor, tabletop accents, and interior metal elements.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Manufacturing-Led Approach</h3>
+          <p>Direct grounding in metal manufacturing from our base in Ahmedabad, Gujarat.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Attention to Design Details</h3>
+          <p>Clean proportions, balanced silhouettes, and restrained architectural aesthetics.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Direct Communication</h3>
+          <p>Speak directly via WhatsApp or phone to discuss requirements, references, and pricing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 13: PROJECTS AND GALLERY -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">Visual Direction</span>
+          <h2 class="h2-section">Selected Works &amp; Design Inspiration</h2>
+          <p class="section-head__desc">
+            Conceptual interior compositions illustrating how decorative metalwork and architectural
+            framing integrate into modern spaces.
+          </p>
+        </div>
+        <a href="/projects/" class="btn btn--outline">
+          <span>Explore Our Gallery</span>
+          <Icons name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {inspirationGallery.slice(0, 3).map((item) => (
+          <div class="card" data-reveal>
+            <div class="card__media card__media--4x5">
+              <Image
+                src={item.image}
+                alt={item.imageAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{item.category}</span>
+              <h3 class="card__title">{item.title}</h3>
+              <p class="card__desc">{item.summary}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 14: TESTIMONIALS (Hidden until verified reviews are supplied) -->
+  <TestimonialsSection />
+
+  <!-- SECTION 15: INSTAGRAM SHOWCASE -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">{siteConfig.instagramHandle}</span>
+          <h2 class="h2-section">Discover More Behind the Craft.</h2>
+        </div>
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+        >
+          <Icons name="instagram" />
+          <span>Follow Us on Instagram</span>
+        </a>
+      </div>
+
+      <div class="insta-grid" data-reveal>
+        {[mirrorsImg, decorImg, partitionsImg, shelvingImg].map((img, i) => (
+          <a
+            href={siteConfig.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="insta-tile"
+            aria-label={`View M Metal Design on Instagram (${i + 1})`}
+          >
+            <Image
+              src={img}
+              alt="Conceptual metal décor inspiration from M Metal Design"
+              widths={[320, 540]}
+              sizes="(max-width: 639px) 50vw, 25vw"
+              loading="lazy"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 16: LATEST BLOGS AND INSIGHTS -->
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="overline">THE METAL JOURNAL</span>
+          <h2 class="h2-section">Design Ideas, Materials &amp; Insights.</h2>
+        </div>
+        <a href="/blogs/" class="btn btn--outline">
+          <span>Explore the Journal</span>
+          <Icons name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {latestBlogs.map((post) => (
+          <a href={`/blogs/${post.slug}/`} class="card" data-reveal>
+            <div class="card__media card__media--16x9">
+              <Image
+                src={post.coverImage}
+                alt={post.coverAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{post.category} &bull; {post.readTime}</span>
+              <h3 class="card__title">{post.title}</h3>
+              <p class="card__desc">{post.excerpt}</p>
+              <div class="card__footer">
+                <span class="card__link">
+                  <span>Read Article</span>
+                  <Icons name="arrow-right" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 17: FREQUENTLY ASKED QUESTIONS -->
+  <section class="section section--white">
+    <div class="container faq-layout">
+      <div class="faq-layout__side" data-reveal>
+        <span class="overline">Common Questions</span>
+        <h2 class="h2-section">Frequently Asked Questions</h2>
+        <p class="lead" style="margin-top: 0.85rem;">
+          Clear answers on our materials, design enquiries, and how to connect with M Metal Design
+          in Ahmedabad.
+        </p>
+        <div style="margin-top: 1.5rem;">
+          <a href="/faq/" class="btn btn--outline">
+            <span>View All FAQs</span>
+            <Icons name="arrow-right" />
+          </a>
+        </div>
+      </div>
+      <div class="faq-layout__main" data-reveal>
+        <FaqAccordion items={homepageFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 18: FINAL CONVERSION CTA -->
+  <FinalCta whatsappMessage={whatsappMessages.home} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: clamp(540px, 82vh, 840px);
+    display: flex;
+    align-items: flex-end;
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+    background-color: var(--color-charcoal);
+    overflow: hidden;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__img--mobile {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      min-height: 580px;
+      align-items: flex-end;
+    }
+    .hero__img--desktop {
+      display: none;
+    }
+    .hero__img--mobile {
+      display: block;
+    }
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(28, 28, 28, 0.86) 0%,
+      rgba(28, 28, 28, 0.52) 48%,
+      rgba(28, 28, 28, 0.22) 100%
+    );
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__box {
+    max-width: 740px;
+    color: var(--color-ivory);
+  }
+
+  .hero__box .overline {
+    color: var(--color-brass);
+  }
+
+  .hero__brand-display {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    letter-spacing: 0.04em;
+    color: var(--color-brass);
+    margin: 0 0 0.6rem;
+  }
+
+  .hero__title {
+    color: var(--color-ivory);
+    margin-bottom: 1.15rem;
+  }
+
+  .hero__desc {
+    font-size: var(--text-body-lg);
+    color: rgba(245, 241, 232, 0.9);
+    margin: 0 0 1.85rem;
+    max-width: 58ch;
+  }
+
+  /* Materials Strip */
+  .materials-strip__head {
+    margin-bottom: 1.5rem;
+  }
+
+  .materials-strip__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+    color: var(--color-ivory);
+  }
+
+  .materials-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .materials-strip__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .material-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-charcoal-border);
+    border-radius: var(--radius-xs);
+    color: var(--color-ivory);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    transition: border-color var(--dur-fast), color var(--dur-fast);
+  }
+
+  .material-pill:hover {
+    border-color: var(--color-brass);
+    color: var(--color-brass);
+  }
+
+  .material-pill__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-brass);
+    flex-shrink: 0;
+  }
+
+  /* Split Grid */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    align-items: center;
+  }
+
+  @media (max-width: 899px) {
+    .split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .split-grid--reverse .split-grid__media {
+    order: 2;
+  }
+
+  @media (max-width: 899px) {
+    .split-grid--reverse .split-grid__media {
+      order: 0;
+    }
+  }
+
+  .editorial-frame {
+    border: 1px solid var(--color-border);
+    padding: 0.65rem;
+    background-color: var(--color-white);
+  }
+
+  .editorial-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* Architectural Feature */
+  .arch-feature {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding-block: var(--section-space);
+    background-color: var(--color-charcoal);
+    overflow: hidden;
+  }
+
+  .arch-feature__media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .arch-feature__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .arch-feature__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(28, 28, 28, 0.88) 0%,
+      rgba(28, 28, 28, 0.62) 55%,
+      rgba(28, 28, 28, 0.25) 100%
+    );
+  }
+
+  .arch-feature__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .arch-feature__box {
+    max-width: 580px;
+    color: var(--color-ivory);
+  }
+
+  .arch-feature__box .overline {
+    color: var(--color-brass);
+  }
+
+  .arch-feature__box h2 {
+    color: var(--color-ivory);
+    margin-bottom: 1rem;
+  }
+
+  .arch-feature__box p {
+    margin: 0 0 1.75rem;
+    color: rgba(245, 241, 232, 0.9);
+  }
+
+  /* Custom Banner */
+  .custom-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .custom-banner__text {
+    max-width: 680px;
+  }
+
+  /* Applications */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    .apps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .app-item {
+    padding: 1.5rem;
+    border: 1px solid var(--color-charcoal-border);
+    border-radius: var(--radius-xs);
+  }
+
+  .app-item__num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-brass);
+    margin-bottom: 0.75rem;
+  }
+
+  .app-item h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-item p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: rgba(232, 226, 217, 0.8);
+  }
+
+  /* Feature Box */
+  .feature-box {
+    padding: 1.75rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+  }
+
+  .feature-box h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .feature-box p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  /* Instagram Grid */
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .insta-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .insta-tile {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .insta-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms var(--ease-editorial);
+  }
+
+  .insta-tile:hover img {
+    transform: scale(1.04);
+  }
+
+  /* FAQ Layout */
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (max-width: 899px) {
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
