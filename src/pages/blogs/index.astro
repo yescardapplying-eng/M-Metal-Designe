@@ -37,7 +37,7 @@ const categories = ['All', ...new Set(blogArticles.map((b) => b.category))];
         ))}
       </div>
 
-      <div class="grid grid--3" id="blog-grid">
+      <div class="grid grid--3" id="blog-grid" data-reveal-stagger>
         {blogArticles.map((post) => (
           <a href={`/blogs/${post.slug}/`} class="card" data-blog-cat={post.category}>
             <div class={`card__media card__media--16x9 ${post.hasInfographicText ? 'card__media--contain' : ''}`}>

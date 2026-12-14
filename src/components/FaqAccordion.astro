@@ -9,15 +9,17 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="faq-list">
+<div class="faq-list" data-reveal-stagger>
   {items.map((item, idx) => (
-    <details class="faq-item" open={idx === 0}>
+    <details class={`faq-item ${idx === 0 ? 'is-open' : ''}`} open={idx === 0}>
       <summary class="faq-item__summary">
         <span class="faq-item__q">{item.question}</span>
         <Icons name="chevron-down" size={20} class="faq-item__icon" />
       </summary>
-      <div class="faq-item__body">
-        <p>{item.answer}</p>
+      <div class="faq-item__panel">
+        <div class="faq-item__body">
+          <p>{item.answer}</p>
+        </div>
       </div>
     </details>
   ))}
@@ -32,6 +34,7 @@ const { items } = Astro.props;
 
   .faq-item {
     border-bottom: 1px solid var(--color-border);
+    transition: background-color 220ms var(--ease-editorial);
   }
 
   .faq-item__summary {
@@ -42,6 +45,11 @@ const { items } = Astro.props;
     padding: 1.25rem 0;
     cursor: pointer;
     list-style: none;
+    transition: color 200ms var(--ease-editorial);
+  }
+
+  .faq-item__summary:hover .faq-item__q {
+    color: var(--color-copper);
   }
 
   .faq-item__summary::-webkit-details-marker {
@@ -54,27 +62,86 @@ const { items } = Astro.props;
     font-weight: 500;
     color: var(--color-charcoal);
     line-height: 1.3;
+    transition: color 200ms var(--ease-editorial);
   }
 
-  .faq-item__icon {
-    width: 20px;
-    height: 20px;
+  :global(.faq-item__icon) {
     color: var(--color-copper);
     flex-shrink: 0;
-    transition: transform 250ms var(--ease-editorial);
+    transition: transform 300ms var(--ease-editorial);
   }
 
-  .faq-item[open] .faq-item__icon {
+  .faq-item.is-open :global(.faq-item__icon),
+  .faq-item[open] :global(.faq-item__icon) {
     transform: rotate(180deg);
   }
 
+  /* Smooth Open & Close CSS Grid Transition */
+  .faq-item__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 320ms var(--ease-editorial),
+      opacity 260ms var(--ease-editorial);
+  }
+
+  .faq-item.is-open .faq-item__panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
   .faq-item__body {
-    padding: 0 0 1.35rem;
+    overflow: hidden;
     color: var(--color-text-secondary);
     max-width: 68ch;
   }
 
   .faq-item__body p {
     margin: 0;
+    padding-bottom: 1.35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item__panel,
+    :global(.faq-item__icon) {
+      transition: none !important;
+    }
   }
 </style>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach((detailsEl) => {
+    const summary = detailsEl.querySelector('.faq-item__summary');
+    const panel = detailsEl.querySelector('.faq-item__panel');
+    if (!summary || !panel) return;
+
+    if (detailsEl.hasAttribute('open')) {
+      detailsEl.classList.add('is-open');
+    }
+
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = detailsEl.hasAttribute('open');
+      if (isOpen) {
+        detailsEl.classList.remove('is-open');
+        const onEnd = () => {
+          detailsEl.removeAttribute('open');
+          panel.removeEventListener('transitionend', onEnd);
+        };
+        panel.addEventListener('transitionend', onEnd);
+        // Fallback if reduced-motion disables transitionend
+        setTimeout(() => {
+          if (!detailsEl.classList.contains('is-open')) {
+            detailsEl.removeAttribute('open');
+          }
+        }, 360);
+      } else {
+        detailsEl.setAttribute('open', '');
+        requestAnimationFrame(() => {
+          detailsEl.classList.add('is-open');
+        });
+      }
+    });
+  });
+</script>

@@ -107,6 +107,7 @@ const schemas = structuredData
     </script>
   </head>
   <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header />
     <main id="main-content">
@@ -116,7 +117,20 @@ const schemas = structuredData
     <ContactBar whatsappMessage={whatsappMessage} />
 
     <script>
-      const revealEls = document.querySelectorAll('[data-reveal]');
+      // Scroll progress indicator
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) {
+        const updateProgress = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+          progressBar.style.transform = `scaleX(${pct})`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+
+      // Scroll reveal for [data-reveal] and [data-reveal-stagger]
+      const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
       if ('IntersectionObserver' in window && revealEls.length > 0) {
         const io = new IntersectionObserver(
           (entries) => {
@@ -127,7 +141,7 @@ const schemas = structuredData
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
       } else {

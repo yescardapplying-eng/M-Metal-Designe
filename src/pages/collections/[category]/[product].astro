@@ -385,6 +385,11 @@ const galleryVariants = await Promise.all(
     align-items: center;
     justify-content: center;
     padding: 1.25rem;
+    opacity: 0;
+    transition: opacity 260ms var(--ease-editorial);
+  }
+  .lightbox.is-open {
+    opacity: 1;
   }
   .lightbox__backdrop {
     position: absolute;
@@ -400,6 +405,11 @@ const galleryVariants = await Promise.all(
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
+    transform: scale(0.95);
+    transition: transform 280ms var(--ease-editorial);
+  }
+  .lightbox.is-open .lightbox__content {
+    transform: scale(1);
   }
   .lightbox__frame {
     position: relative;
@@ -497,12 +507,16 @@ const galleryVariants = await Promise.all(
     selectImage(activeIdx);
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => lb.classList.add('is-open'));
     closeBtn?.focus();
   }
   function closeLightbox() {
     if (!lb || lb.hidden) return;
-    lb.hidden = true;
+    lb.classList.remove('is-open');
     document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!lb.classList.contains('is-open')) lb.hidden = true;
+    }, 260);
     openBtn?.focus();
   }
 

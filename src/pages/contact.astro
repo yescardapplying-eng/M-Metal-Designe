@@ -22,7 +22,7 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
 
   <section class="section section--ivory">
     <div class="container">
-      <div class="grid grid--4" data-reveal>
+      <div class="grid grid--4" data-reveal-stagger>
         <div class="contact-card">
           <Icons name="phone" size={26} class="contact-card__icon" />
           <h2>Call Us</h2>
@@ -110,6 +110,11 @@ const waHref = buildWhatsAppUrl(whatsappMessages.contact, '/contact/');
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    transition: border-color var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
+  }
+  .contact-card:hover {
+    border-color: var(--color-brass);
+    transform: translateY(-4px);
   }
   .contact-card__icon {
     width: 24px;

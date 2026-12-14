@@ -43,7 +43,7 @@ const waHref = buildWhatsAppUrl(
 
   <section class="section section--ivory">
     <div class="container cat-split">
-      <div class="cat-split__media">
+      <div class="cat-split__media" data-reveal="left">
         <Image
           src={collection.image}
           alt={collection.imageAlt}
@@ -52,7 +52,7 @@ const waHref = buildWhatsAppUrl(
           loading="eager"
         />
       </div>
-      <div class="cat-split__body prose">
+      <div class="cat-split__body prose" data-reveal="right">
         <h2>About {collection.name}</h2>
         <p>{collection.intro}</p>
         <h3>Selection Guidance</h3>
@@ -109,7 +109,7 @@ const waHref = buildWhatsAppUrl(
   <section class="section section--white">
     <div class="container">
       <h2 class="h2-section" style="margin-bottom: 1.75rem;">Related Collections</h2>
-      <div class="grid grid--3">
+      <div class="grid grid--3" data-reveal-stagger>
         {relatedCollections.map((rel) => (
           <a href={`/collections/${rel.slug}/`} class="card">
             <div class="card__media card__media--4x5">

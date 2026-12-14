@@ -101,9 +101,9 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <!-- SECTION 03: MATERIAL EXPERTISE STRIP -->
   <section class="section--compact section--charcoal materials-strip">
     <div class="container">
-      <div class="materials-strip__row">
+      <div class="materials-strip__row" data-reveal>
         <h2 class="materials-strip__title">Four Materials. Endless Design Possibilities.</h2>
-        <div class="materials-strip__grid">
+        <div class="materials-strip__grid" data-reveal-stagger>
           {materials.map((mat) => (
             <a href={`/materials-finishes/#${mat.slug}`} class="material-pill">
               <Icons
@@ -122,7 +122,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <!-- SECTION 04: BRAND INTRODUCTION -->
   <section class="section section--ivory">
     <div class="container split-grid">
-      <div class="split-grid__media" data-reveal>
+      <div class="split-grid__media" data-reveal="left">
         <div class="editorial-frame">
           <Image
             src={aboutBrandImg}
@@ -133,10 +133,10 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
           />
         </div>
       </div>
-      <div class="split-grid__body" data-reveal>
+      <div class="split-grid__body" data-reveal="right">
         <span class="overline">THE ART OF METAL</span>
         <h2 class="h2-section">Where Metal Meets Imagination.</h2>
-        <hr class="brass-rule" />
+        <hr class="brass-rule" data-reveal />
         <div class="prose">
           <p>
             M Metal Design is an Ahmedabad-based metal manufacturing business focused on decorative
@@ -177,7 +177,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       </div>
 
       <!-- Featured 2 Flagship Categories -->
-      <div class="grid grid--2 collections-featured" data-reveal>
+      <div class="grid grid--2 collections-featured" data-reveal-stagger>
         {featuredCollections.map((col) => (
           <a href={`/collections/${col.slug}/`} class="card card--featured">
             <div class="card__media card__media--4x5">
@@ -205,7 +205,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
       </div>
 
       <!-- Secondary 4 Categories -->
-      <div class="grid grid--4 collections-secondary" data-reveal>
+      <div class="grid grid--4 collections-secondary" data-reveal-stagger>
         {secondaryCollections.map((col) => (
           <a href={`/collections/${col.slug}/`} class="card">
             <div class="card__media card__media--3x4">
@@ -258,7 +258,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </a>
       </div>
 
-      <div class="grid grid--3" data-reveal>
+      <div class="grid grid--3" data-reveal-stagger>
         {sampleProducts.map((prod) => (
           <div class="card">
             <a href={`/collections/${prod.categorySlug}/${prod.slug}/`} class="card__media card__media--4x5">
@@ -366,7 +366,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </a>
       </div>
 
-      <div class="grid grid--4" data-reveal>
+      <div class="grid grid--4" data-reveal-stagger>
         {materials.map((mat) => (
           <a href={`/materials-finishes/#${mat.slug}`} class="card">
             <div class="card__media card__media--1x1">
@@ -408,7 +408,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </div>
       </div>
 
-      <div class="apps-grid" data-reveal>
+      <div class="apps-grid" data-reveal-stagger>
         <div class="app-item">
           <span class="app-item__num">01</span>
           <h3>Residential Interiors</h3>
@@ -436,7 +436,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
   <!-- SECTION 11: MANUFACTURING AND CRAFTSMANSHIP -->
   <section class="section section--ivory">
     <div class="container split-grid split-grid--reverse">
-      <div class="split-grid__media" data-reveal>
+      <div class="split-grid__media" data-reveal="left">
         <div class="editorial-frame">
           <Image
             src={craftsmanshipImg}
@@ -477,7 +477,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </div>
       </div>
 
-      <div class="grid grid--3" data-reveal>
+      <div class="grid grid--3" data-reveal-stagger>
         <div class="feature-box">
           <h3>Interior-Focused Metal Design</h3>
           <p>Products and architectural details conceived specifically for contemporary interior spaces.</p>
@@ -524,7 +524,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </a>
       </div>
 
-      <div class="mosaic-grid" data-reveal>
+      <div class="mosaic-grid" data-reveal-stagger>
         {inspirationGallery.slice(0, 3).map((item, idx) => (
           <a href="/projects/" class={`card ${idx === 0 ? 'mosaic-grid__lead' : ''}`}>
             <div class={`card__media ${idx === 0 ? 'card__media--16x9' : 'card__media--4x5'}`}>
@@ -569,7 +569,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </a>
       </div>
 
-      <div class="insta-grid" data-reveal>
+      <div class="insta-grid" data-reveal-stagger>
         {[mirrorsImg, decorImg, partitionsImg, interiorMetalImg].map((img, i) => (
           <a
             href={siteConfig.instagramUrl}
@@ -605,7 +605,7 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
         </a>
       </div>
 
-      <div class="grid grid--3" data-reveal>
+      <div class="grid grid--3" data-reveal-stagger>
         {latestBlogs.map((post) => (
           <a href={`/blogs/${post.slug}/`} class="card">
             <div class={`card__media card__media--16x9 ${post.hasInfographicText ? 'card__media--contain' : ''}`}>
@@ -767,12 +767,13 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     color: var(--color-ivory);
     font-family: var(--font-display);
     font-size: 1.3rem;
-    transition: border-color var(--dur-fast), color var(--dur-fast);
+    transition: border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-editorial);
   }
 
   .material-pill:hover {
     border-color: var(--color-brass);
     color: var(--color-brass);
+    transform: translateY(-2px);
   }
 
   :global(.material-pill__icon) {
@@ -937,6 +938,12 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     padding: 1.5rem;
     border: 1px solid var(--color-charcoal-border);
     border-radius: var(--radius-xs);
+    transition: border-color var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
+  }
+
+  .app-item:hover {
+    border-color: var(--color-brass);
+    transform: translateY(-3px);
   }
 
   .app-item__num {
@@ -964,6 +971,13 @@ const customWaHref = buildWhatsAppUrl(whatsappMessages.custom, '/');
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
+    transition: border-color var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
+  }
+
+  .feature-box:hover {
+    border-color: var(--color-brass);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(28, 28, 28, 0.06);
   }
 
   .feature-box h3 {
