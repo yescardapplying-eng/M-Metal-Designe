@@ -111,37 +111,58 @@ const { items } = Astro.props;
 </style>
 
 <script>
-  document.querySelectorAll('.faq-item').forEach((detailsEl) => {
-    const summary = detailsEl.querySelector('.faq-item__summary');
-    const panel = detailsEl.querySelector('.faq-item__panel');
-    if (!summary || !panel) return;
+  document.querySelectorAll('.faq-list').forEach((list) => {
+    const items = Array.from(list.querySelectorAll('.faq-item'));
 
-    if (detailsEl.hasAttribute('open')) {
-      detailsEl.classList.add('is-open');
+    function closeItem(el: Element, onDone?: () => void) {
+      const panel = el.querySelector('.faq-item__panel');
+      if (!el.hasAttribute('open')) {
+        onDone?.();
+        return;
+      }
+      el.classList.remove('is-open');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        el.removeAttribute('open');
+        panel?.removeEventListener('transitionend', finish);
+        onDone?.();
+      };
+      panel?.addEventListener('transitionend', finish);
+      setTimeout(finish, 340);
     }
 
-    summary.addEventListener('click', (e) => {
-      e.preventDefault();
-      const isOpen = detailsEl.hasAttribute('open');
-      if (isOpen) {
-        detailsEl.classList.remove('is-open');
-        const onEnd = () => {
-          detailsEl.removeAttribute('open');
-          panel.removeEventListener('transitionend', onEnd);
-        };
-        panel.addEventListener('transitionend', onEnd);
-        // Fallback if reduced-motion disables transitionend
-        setTimeout(() => {
-          if (!detailsEl.classList.contains('is-open')) {
-            detailsEl.removeAttribute('open');
-          }
-        }, 360);
-      } else {
-        detailsEl.setAttribute('open', '');
-        requestAnimationFrame(() => {
-          detailsEl.classList.add('is-open');
-        });
+    function openItem(el: Element) {
+      el.setAttribute('open', '');
+      requestAnimationFrame(() => {
+        el.classList.add('is-open');
+      });
+    }
+
+    items.forEach((detailsEl) => {
+      const summary = detailsEl.querySelector('.faq-item__summary');
+      if (!summary) return;
+
+      if (detailsEl.hasAttribute('open')) {
+        detailsEl.classList.add('is-open');
       }
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (detailsEl.hasAttribute('open')) {
+          closeItem(detailsEl);
+          return;
+        }
+        const currentlyOpen = items.find(
+          (other) => other !== detailsEl && other.hasAttribute('open')
+        );
+        if (currentlyOpen) {
+          closeItem(currentlyOpen, () => openItem(detailsEl));
+        } else {
+          openItem(detailsEl);
+        }
+      });
     });
   });
 </script>
